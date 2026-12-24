@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Natale 2026 · Per Edo</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #10131b;
+      --surface-2: #161b26;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f4f5f7;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --err: #f43f5e;
+      --err-soft: rgba(244, 63, 94, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(640px circle at 18% 0%, rgba(56, 189, 248, 0.11), transparent 60%),
+        radial-gradient(640px circle at 85% 12%, rgba(245, 158, 11, 0.08), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+      padding: 20px 16px 56px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      margin-right: 7px;
+      box-shadow: 0 0 10px var(--accent);
+      vertical-align: middle;
+    }
+    .dot.unlocked { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    @media (min-width: 600px) { .card { padding: 34px 32px; } }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(25px, 5vw, 33px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+    p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+    .lead { color: #d1d5db; font-size: 15.5px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      margin-bottom: 14px;
+    }
+    .pill.ok {
+      background: var(--ok-soft);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary { background: #ffffff; color: #09090b; }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.35); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    /* SINGLE HERO SCRATCH CARD */
+    .scratch-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 420px;
+      margin: 18px auto 0;
+    }
+    .scratch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+    .scratch-badge { font-weight: 700; color: #7dd3fc; }
+    .scratch-badge.done { color: #6ee7b7; }
+    .scratch-box {
+      position: relative;
+      height: 340px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.09), transparent 68%), #141720;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .scratch-box.revealed {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.14);
+    }
+    .gift-under {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 20px;
+      pointer-events: none;
+    }
+    .gift-photo-wrap {
+      width: 176px;
+      height: 176px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: #141720;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .gift-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gift-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .gift-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .gift-eta {
+      margin-top: 10px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 0.45s ease;
+    }
+    .scratch-canvas.gone { opacity: 0; pointer-events: none; }
+    .skip-link {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+    }
+    .skip-link.hidden { display: none; }
+
+    /* QUIZ */
+    .progress { display: flex; gap: 8px; margin-bottom: 20px; }
+    .seg { height: 4px; flex: 1; border-radius: 99px; background: rgba(255,255,255,0.1); }
+    .seg.done { background: var(--ok); }
+    .seg.active { background: var(--accent); }
+    .options { display: grid; gap: 10px; margin-top: 16px; }
+    .opt {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt:hover { border-color: var(--border-strong); background: #1d2332; }
+    .opt.right { border-color: var(--ok); background: var(--ok-soft); }
+    .opt.wrong { border-color: var(--err); background: var(--err-soft); }
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.07);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d1d5db;
+    }
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-soft); border: 1px solid rgba(16,185,129,0.3); color: #a7f3d0; }
+    .feedback.err { background: var(--err-soft); border: 1px solid rgba(244,63,94,0.3); color: #fecdd3; }
+
+    /* UNLOCKED */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 18px 0; }
+    @media (min-width: 560px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .mini {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .mini b { display: block; font-size: 14px; margin-bottom: 4px; color: var(--text); }
+    .mini span { font-size: 12.5px; color: var(--muted); display: block; }
+    .step-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .step-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #090b10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 8px;
+    }
+    .code-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 12px;
+      color: #e5e7eb;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.08);
+      color: #f3f4f6;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.16); }
+    details {
+      margin-top: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+    summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--text); }
+    details ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    details li { margin-bottom: 6px; }
+    .hidden { display: none !important; }
+    .foot {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .fade { animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" class="hidden"></canvas>
+  <div class="wrap">
+    <div class="topbar">
+      <span><span id="status-dot" class="dot"></span><span id="status-txt">Fase 1 · Scarta il regalo</span></span>
+      <span>Natale 2026 · Edo</span>
+    </div>
+
+    <!-- FASE 1: GRATTA LA NAVICELLA STAR WARS -->
+    <section id="view-scratch" class="card fade">
+      <div class="pill">Consegna in viaggio · Scarta subito</div>
+      <h1>Buon Natale, Edo.</h1>
+      <p class="lead">
+        Il pacco fisico sta viaggiando nell'iperspazio (i corrieri sotto Natale non fanno la rotta di Kessel in 12 parsec), ma puoi scartarlo subito qui. <strong>Gratta la carta col dito</strong>, poi sblocca il secondo regalo pensato per il tuo 2027 in NAM Studio.
+      </p>
+
+      <div class="scratch-slot">
+        <div class="scratch-head">
+          <span>Pacco #01 · La Galassia</span>
+          <span id="badge-0" class="scratch-badge">Da grattare</span>
+        </div>
+        <div id="box-0" class="scratch-box">
+          <div class="gift-under">
+            <div class="gift-photo-wrap">
+              <img class="gift-photo" src="img/starwars.jpg" alt="Navicella Star Wars da esposizione" />
+            </div>
+            <div class="gift-title">Navicella Star Wars da Scrivania</div>
+            <p class="gift-desc">In arrivo per fare la guardia alla tua postazione. Pronta a decollare appena arriva il corriere.</p>
+            <div class="gift-eta">In arrivo a casa</div>
+          </div>
+          <canvas id="canvas-0" class="scratch-canvas"></canvas>
+        </div>
+        <button id="skip-0" class="skip-link" onclick="revealCard()">Rivela subito</button>
+      </div>
+
+      <div class="btn-row" style="align-items:center; justify-content:space-between; margin-top:22px;">
+        <span id="scratch-hint" style="font-size:13px; color:var(--muted);">Gratta la carta per continuare</span>
+        <button id="btn-to-quiz" class="btn btn-primary" disabled onclick="startQuiz()">Sblocca il 2° regalo (AI NAM)</button>
+      </div>
+    </section>
+
+    <!-- FASE 2: QUIZ CRIPTICO -->
+    <section id="view-quiz" class="card fade hidden">
+      <div class="progress">
+        <div id="seg-0" class="seg"></div>
+        <div id="seg-1" class="seg"></div>
+        <div id="seg-2" class="seg"></div>
+      </div>
+      <div id="q-tag" class="pill">Chiave 01 / 03</div>
+      <h2 id="q-title"></h2>
+      <div id="q-options" class="options"></div>
+      <div id="q-feedback" class="feedback"></div>
+      <div class="btn-row">
+        <button id="btn-next" class="btn btn-primary hidden" onclick="nextQuestion()">Prossima chiave</button>
+      </div>
+    </section>
+
+    <!-- FASE 3: GUIDA AI LOCALE PER NAM STUDIO -->
+    <section id="view-unlocked" class="card fade hidden">
+      <div class="pill ok">Manuale sbloccato · Salva questa pagina</div>
+      <h1>Benvenuto al comando dell'AI di NAM, Edo.</h1>
+      <p class="lead">
+        Visto che prenderai in mano tutta la parte AI di <strong>NAM Studio</strong>, ecco il tuo kit di partenza: lo stack open-source completo per generare immagini, voiceover in italiano, B-roll, video con audio e musica in locale, senza bruciare crediti.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="studio-ai-nam-edo-2026.zip" download>Scarica guida e script (.zip)</a>
+        <button class="btn btn-secondary" id="btn-copy-url" onclick="copyUrl()">Copia questo link</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini">
+          <b>Voce e voiceover IT (zero ElevenLabs)</b>
+          <span>VoxCPM2, Qwen3-TTS 1.7B e Chatterbox V3: cloni una voce pulita in 10 secondi con licenza commerciale libera.</span>
+        </div>
+        <div class="mini">
+          <b>Immagini adv e still</b>
+          <span>FLUX.2-dev e Qwen-Image per visual puliti, foto prodotto e frame chiave pronti per essere animati.</span>
+        </div>
+        <div class="mini">
+          <b>Video + Audio e B-roll</b>
+          <span>LTX-2.5 (22B) per clip parlate con audio nativo; Wan 2.2 I2V (14B) con LoRA 4 step per B-roll fluidi a 720p.</span>
+        </div>
+        <div class="mini">
+          <b>Musica e sottofondi</b>
+          <span>ACE Music V1 Flash in locale per tappeti musicali e jingle da montare sotto le creatività.</span>
+        </div>
+      </div>
+
+      <h2>Come partire in 3 passi</h2>
+
+      <div class="step-box">
+        <div class="step-title">1. Apri la guida completa dentro lo zip (GUIDA-EDO-AI-LOCALE.md)</div>
+        <p style="margin:0; font-size:13px;">Trovi la tabella modelli, i requisiti hardware (Mac 64-128 GB, portatile con piano B RunPod, oppure PC NVIDIA) e il flusso creativo NAM in 5 step.</p>
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">2. Installazione automatica su Mac Apple Silicon + SSD esterno</div>
+        <p style="margin:0; font-size:13px;">Se hai meno di 64 GB di RAM aggiungi <code>--solo-audio</code> per partire in 10 minuti con voce e musica.</p>
+        <div class="code-row">
+          <code id="cmd-install">./installa.sh /Volumes/NOME_DEL_TUO_SSD</code>
+          <button class="copy-btn" onclick="copyText('cmd-install', this)">Copia</button>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">3. Comandi pronti da Terminale</div>
+        <div class="code-row">
+          <code id="cmd-video">studio-video</code>
+          <button class="copy-btn" onclick="copyText('cmd-video', this)">Copia</button>
+        </div>
+        <div class="code-row">
+          <code id="cmd-voce">voce --motore voxcpm --ref campione.wav --ref-testo "testo" --testo copione.txt --out vo.wav</code>
+          <button class="copy-btn" onclick="copyText('cmd-voce', this)">Copia</button>
+        </div>
+      </div>
+
+      <details>
+        <summary>Regole d'oro per le creatività AI di NAM Studio</summary>
+        <ul>
+          <li><strong>Angle prima del prompt:</strong> l'AI moltiplica un buon hook, non salva un'idea debole.</li>
+          <li><strong>Niente testo generato nei video:</strong> genera immagini e clip pulite, le scritte si aggiungono sempre in montaggio.</li>
+          <li><strong>Export standard:</strong> 720p, 25/30 fps, codec <code>yuv420p</code> e audio AAC stereo per zero problemi su Meta e iOS.</li>
+          <li><strong>Locale vs Cloud:</strong> locale per tutto il volume (voiceover, B-roll, varianti hook, musica); cloud solo per le clip parlate complesse da 15-30 s.</li>
+        </ul>
+      </details>
+
+      <div class="foot">
+        <span>Salva questo link nei preferiti: resta sempre qui.</span>
+        <span><button class="link-btn" onclick="resetAll()">Rigioca dall'inizio</button> · <strong>Buon Natale, Matteo</strong></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let revealed = false;
+
+    const QUESTIONS = [
+      {
+        tag: "Chiave 01 / 03 · La Forza",
+        title: "Può fare la rotta di Kessel in meno di dodici parsec, sta per atterrare sulla tua scrivania e non consuma carburante. Cosa serve preparare prima che arrivi?",
+        options: [
+          { k: "A", t: "Un manuale tradotto in Huttese", ok: false, msg: "Nessun traduttore richiesto, parla già la lingua della scrivania. Riprova." },
+          { k: "B", t: "Lo spazio libero in prima fila sulla scrivania", ok: true, msg: "Esatto. Fai spazio: il lato oscuro del disordine non è ammesso." },
+          { k: "C", t: "Un pacco di batterie stilo", ok: false, msg: "Niente batterie, va avanti a pura forza estetica. Riprova." }
+        ]
+      },
+      {
+        tag: "Chiave 02 / 03 · Lo Stack AI",
+        title: "Immagini, voiceover in italiano, B-roll, video con audio e musica. Quanti abbonamenti mensili ti servono per farli girare in locale quando prendi in mano l'AI di NAM?",
+        options: [
+          { k: "A", t: "Zero: girano tutti open-source in locale", ok: true, msg: "Centrato. Zero crediti bruciati per prove, voiceover e B-roll." },
+          { k: "B", t: "Almeno sei abbonamenti diversi", ok: false, msg: "Quello era il vecchio mondo. Ora abbiamo lo stack locale. Riprova." },
+          { k: "C", t: "Dipende dai crediti rimasti a fine mese", ok: false, msg: "In locale i crediti non finiscono mai. Riprova." }
+        ]
+      },
+      {
+        tag: "Chiave 03 / 03 · La Missione 2027",
+        title: "Nel 2027 tutta la parte AI di NAM Studio passa dalle tue mani. Qual è la regola d'oro prima di generare qualsiasi creatività AI?",
+        options: [
+          { k: "A", t: "Premere genera e pubblicare subito", ok: false, msg: "Così finisce nel lato oscuro del CPA alto. Riprova." },
+          { k: "B", t: "Partire sempre da angle e hook, poi usare l'AI come turbo creativo", ok: true, msg: "Accesso confermato, Maestro Jedi dell'AI." },
+          { k: "C", t: "Mettere più effetti speciali possibili", ok: false, msg: "L'effetto speciale non converte senza un buon gancio. Riprova." }
+        ]
+      }
+    ];
+
+    let idx = 0;
+    let locked = false;
+
+    function show(id) {
+      ["view-scratch", "view-quiz", "view-unlocked"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+    }
+
+    function setTopStatus(text, isUnlocked) {
+      document.getElementById("status-txt").textContent = text;
+      document.getElementById("status-dot").classList.toggle("unlocked", !!isUnlocked);
+    }
+
+    function initScratch() {
+      const canvas = document.getElementById("canvas-0");
+      const box = document.getElementById("box-0");
+      const rect = box.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(rect.width, 280);
+      const h = Math.max(rect.height, 320);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.scale(dpr, dpr);
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1c2738");
+      grad.addColorStop(0.35, "#2f4a6d");
+      grad.addColorStop(0.55, "#5c89b8");
+      grad.addColorStop(0.8, "#29405e");
+      grad.addColorStop(1, "#161f2d");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.lineWidth = 1;
+      for (let x = -h; x < w + h; x += 14) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + h, h);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "rgba(255,255,255,0.94)";
+      ctx.font = "700 16px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("GRATTA QUI", w / 2, h / 2 - 6);
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.font = "500 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("Pacco #01 · La Galassia", w / 2, h / 2 + 16);
+
+      let drawing = false;
+      let last = null;
+      let strokes = 0;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      function scratchTo(p) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 46;
+        ctx.beginPath();
+        if (last) {
+          ctx.moveTo(last.x, last.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        } else {
+          ctx.arc(p.x, p.y, 23, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        last = p;
+        strokes++;
+        if (strokes % 10 === 0) checkProgress();
+      }
+
+      function checkProgress() {
+        if (revealed) return;
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        let total = 0;
+        for (let i = 3; i < data.length; i += 4 * 32) {
+          total++;
+          if (data[i] < 128) cleared++;
+        }
+        if (cleared / total >= 0.40) revealCard();
+      }
+
+      canvas.onpointerdown = (e) => {
+        if (revealed) return;
+        canvas.setPointerCapture(e.pointerId);
+        drawing = true;
+        last = null;
+        scratchTo(getPos(e));
+      };
+      canvas.onpointermove = (e) => { if (drawing && !revealed) scratchTo(getPos(e)); };
+      canvas.onpointerup = () => { drawing = false; last = null; checkProgress(); };
+      canvas.onpointercancel = () => { drawing = false; last = null; };
+    }
+
+    function revealCard() {
+      if (revealed) return;
+      revealed = true;
+      document.getElementById("canvas-0").classList.add("gone");
+      document.getElementById("box-0").classList.add("revealed");
+      const badge = document.getElementById("badge-0");
+      badge.textContent = "Scartato";
+      badge.classList.add("done");
+      document.getElementById("skip-0").classList.add("hidden");
+      const hint = document.getElementById("scratch-hint");
+      hint.textContent = "Scartato! Ora sblocca il manuale AI per NAM.";
+      hint.style.color = "#6ee7b7";
+      document.getElementById("btn-to-quiz").disabled = false;
+    }
+
+    function startQuiz() {
+      idx = 0;
+      setTopStatus("Fase 2 · Verifica 3 chiavi", false);
+      renderQuestion();
+      show("view-quiz");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      locked = false;
+      const q = QUESTIONS[idx];
+      document.getElementById("q-tag").textContent = q.tag;
+      document.getElementById("q-title").textContent = q.title;
+      for (let i = 0; i < 3; i++) {
+        const s = document.getElementById("seg-" + i);
+        s.className = "seg" + (i < idx ? " done" : i === idx ? " active" : "");
+      }
+      const fb = document.getElementById("q-feedback");
+      fb.className = "feedback";
+      fb.textContent = "";
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = idx === QUESTIONS.length - 1 ? "Sblocca la Guida AI NAM" : "Prossima chiave";
+
+      const box = document.getElementById("q-options");
+      box.innerHTML = "";
+      q.options.forEach((o) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.innerHTML = '<span class="opt-key">' + o.k + '</span><span>' + o.t + '</span>';
+        b.onclick = () => pick(o, b);
+        box.appendChild(b);
+      });
+    }
+
+    function pick(opt, btn) {
+      if (locked) return;
+      const fb = document.getElementById("q-feedback");
+      document.querySelectorAll(".opt").forEach(el => el.classList.remove("wrong"));
+      if (opt.ok) {
+        locked = true;
+        btn.classList.add("right");
+        fb.className = "feedback show ok";
+        fb.textContent = opt.msg;
+        document.getElementById("btn-next").classList.remove("hidden");
+      } else {
+        btn.classList.add("wrong");
+        fb.className = "feedback show err";
+        fb.textContent = opt.msg;
+      }
+    }
+
+    function nextQuestion() {
+      if (idx < QUESTIONS.length - 1) {
+        idx++;
+        renderQuestion();
+      } else {
+        try { localStorage.setItem("edo_natale_2026_v1", "1"); } catch (e) {}
+        setTopStatus("Accesso sbloccato", true);
+        show("view-unlocked");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        launchConfetti();
+      }
+    }
+
+    function launchConfetti() {
+      const c = document.getElementById("confetti");
+      c.classList.remove("hidden");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      const ctx = c.getContext("2d");
+      const colors = ["#38bdf8", "#10b981", "#ffffff", "#f59e0b", "#7dd3fc"];
+      const parts = Array.from({ length: 70 }, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * 120,
+        vx: (Math.random() - 0.5) * 3,
+        vy: 2.5 + Math.random() * 3.5,
+        size: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.15,
+        col: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 140) requestAnimationFrame(tick);
+        else c.classList.add("hidden");
+      }
+      tick();
+    }
+
+    function resetAll() {
+      try { localStorage.removeItem("edo_natale_2026_v1"); } catch (e) {}
+      revealed = false;
+      document.getElementById("canvas-0").classList.remove("gone");
+      document.getElementById("box-0").classList.remove("revealed");
+      const b = document.getElementById("badge-0");
+      b.textContent = "Da grattare";
+      b.classList.remove("done");
+      document.getElementById("skip-0").classList.remove("hidden");
+      const hint = document.getElementById("scratch-hint");
+      hint.textContent = "Gratta la carta per continuare";
+      hint.style.color = "var(--muted)";
+      document.getElementById("btn-to-quiz").disabled = true;
+      setTopStatus("Fase 1 · Scarta il regalo", false);
+      show("view-scratch");
+      requestAnimationFrame(() => initScratch());
+    }
+
+    function copyText(id, btn) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copiato";
+        setTimeout(() => btn.textContent = old, 1600);
+      });
+    }
+
+    function copyUrl() {
+      const btn = document.getElementById("btn-copy-url");
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Link copiato!";
+        setTimeout(() => btn.textContent = old, 2000);
+      });
+    }
+
+    (function init() {
+      let unlocked = false;
+      try { unlocked = localStorage.getItem("edo_natale_2026_v1") === "1"; } catch (e) {}
+      if (unlocked) {
+        setTopStatus("Accesso sbloccato", true);
+        show("view-unlocked");
+      } else {
+        show("view-scratch");
+        requestAnimationFrame(() => initScratch());
+      }
+    })();
+  </script>
+</body>
+</html>

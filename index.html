@@ -2,213 +2,523 @@
 <html lang="it">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Natale 2026 · Per Edo</title>
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e1c" />
+  <title>Polar Express · Biglietto d'Oro per Edo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07090e;
-      --surface: #10131b;
-      --surface-2: #161b26;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #f4f5f7;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok: #10b981;
-      --ok-soft: rgba(16, 185, 129, 0.14);
-      --err: #f43f5e;
-      --err-soft: rgba(244, 63, 94, 0.14);
+      --night-1: #070b17;
+      --night-2: #0f1830;
+      --card-bg: rgba(15, 24, 46, 0.84);
+      --card-solid: #111b35;
+      --gold: #e7be68;
+      --gold-bright: #fae09b;
+      --gold-deep: #9c6e21;
+      --parchment: #fbf4e2;
+      --ink: #f7f2e7;
+      --muted: #a6b2cb;
+      --border: rgba(231, 190, 104, 0.26);
+      --ok: #5eead4;
+      --err: #fda4af;
     }
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
       background:
-        radial-gradient(640px circle at 18% 0%, rgba(56, 189, 248, 0.11), transparent 60%),
-        radial-gradient(640px circle at 85% 12%, rgba(245, 158, 11, 0.08), transparent 55%),
-        var(--bg);
-      color: var(--text);
+        radial-gradient(ellipse at 50% 0%, #1b2c52 0%, #0d162c 48%, #070b17 100%);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.55;
-      padding: 20px 16px 56px;
     }
-    .wrap { max-width: 680px; margin: 0 auto; }
+
+    /* Snow & celebration canvases */
+    #snow, #confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow { z-index: 1; }
+    #confetti { z-index: 60; }
+
+    /* Fullscreen Polar Express train sweep overlay */
+    #train-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(16, 26, 52, 0.72), rgba(7, 11, 23, 0.92));
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    #train-overlay.active {
+      opacity: 1;
+    }
+    .train-track {
+      position: relative;
+      width: 100%;
+      height: 96px;
+      overflow: hidden;
+      border-bottom: 2px solid rgba(231, 190, 104, 0.45);
+    }
+    .train-runner {
+      position: absolute;
+      bottom: 2px;
+      left: -420px;
+      width: 380px;
+      max-width: 92vw;
+      will-change: transform;
+    }
+    #train-overlay.active .train-runner {
+      animation: trainPass 1.15s cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
+    }
+    @keyframes trainPass {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 480px)); }
+    }
+    .train-caption {
+      margin-top: 18px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      text-align: center;
+      padding: 0 16px;
+      text-shadow: 0 0 18px rgba(231, 190, 104, 0.55);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(34px, env(safe-area-inset-bottom));
+    }
+
     .topbar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding: 0 2px;
+      letter-spacing: 0.06em;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .topbar-right {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--gold);
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 16px;
-      padding: 0 4px;
+      white-space: nowrap;
     }
     .dot {
       display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--accent);
-      margin-right: 7px;
-      box-shadow: 0 0 10px var(--accent);
-      vertical-align: middle;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(231, 190, 104, 0.8);
+      flex-shrink: 0;
     }
-    .dot.unlocked { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .dot.unlocked {
+      background: var(--ok);
+      box-shadow: 0 0 10px rgba(94, 234, 212, 0.8);
+    }
+
     .card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)), var(--surface);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 26px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 22px 18px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 200, 0.12);
     }
-    @media (min-width: 600px) { .card { padding: 34px 32px; } }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(25px, 5vw, 33px);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
+    @media (min-width: 600px) {
+      .card { padding: 30px 28px; }
+      .wrap { padding: 28px 20px 54px; }
     }
-    h2 {
-      margin: 0 0 10px;
-      font-size: 19px;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
+
+    /* ---- PHASE 0: GOLDEN TICKET BOARDING ---- */
+    .board-stage {
+      text-align: center;
+      padding: 6px 0 4px;
     }
-    p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
-    .lead { color: #d1d5db; font-size: 15.5px; }
+    .board-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .train-mini {
+      width: 30px;
+      height: 13px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .golden-ticket {
+      position: relative;
+      margin: 0 auto 20px;
+      max-width: 440px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.78), transparent 46%),
+        linear-gradient(135deg, #FEF8E8 0%, #F4E3B8 52%, #E5C77E 100%);
+      color: #2A1C0E;
+      border: 2px solid #B98A36;
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(231, 190, 104, 0.22),
+        inset 0 0 0 4px rgba(255, 252, 244, 0.75),
+        inset 0 0 0 5.5px #B98A36;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-align: left;
+    }
+    .golden-ticket:active {
+      transform: scale(0.985);
+    }
+    .golden-ticket::after {
+      content: "";
+      position: absolute;
+      inset: -40% -80%;
+      background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.52) 50%, transparent 60%);
+      transform: translateX(-60%);
+      animation: sheen 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sheen {
+      0%, 15% { transform: translateX(-65%); }
+      55%, 100% { transform: translateX(65%); }
+    }
+
+    .gt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(140, 98, 27, 0.35);
+      color: #845916;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .gt-top .train-mini { color: #845916; }
+    .gt-body {
+      padding: 14px 0 12px;
+    }
+    .gt-pill {
+      display: inline-block;
+      background: #14223e;
+      color: #fae3a2;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .gt-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #231608;
+      margin: 0 0 6px;
+    }
+    .gt-sub {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #5a442a;
+      margin: 0;
+    }
+    .gt-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(140, 98, 27, 0.45);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #7c5416;
+      text-transform: uppercase;
+    }
+
+    /* Conductor punch stamp animation */
+    .punch-mark {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%) scale(2.4) rotate(-18deg);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid #845916;
+      background: rgba(15, 24, 48, 0.92);
+      color: #fae09b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 0 24px rgba(231, 190, 104, 0.75);
+      z-index: 4;
+    }
+    .punch-mark .star { font-size: 18px; line-height: 1; margin-bottom: 2px; }
+    .golden-ticket.punched .punch-mark {
+      animation: punchIn 0.35s cubic-bezier(0.2, 1.35, 0.4, 1) forwards;
+    }
+    @keyframes punchIn {
+      0%   { opacity: 0; transform: translateY(-50%) scale(2.4) rotate(-25deg); }
+      100% { opacity: 1; transform: translateY(-50%) scale(1) rotate(-10deg); }
+    }
+
+    .board-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Typography */
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 11px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      background: rgba(231, 190, 104, 0.12);
+      border: 1px solid rgba(231, 190, 104, 0.35);
+      color: var(--gold-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      background: var(--accent-soft);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .pill.ok {
-      background: var(--ok-soft);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.3);
+      background: rgba(94, 234, 212, 0.12);
+      border-color: rgba(94, 234, 212, 0.36);
+      color: var(--ok);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 10px;
+      color: #fffaf0;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: #fffaf0;
+    }
+    .lead {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: #c8d2e6;
+      margin: 0 0 20px;
+    }
+    .lead strong { color: var(--gold-bright); }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
     .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 20px;
-      border-radius: 13px;
-      border: 1px solid transparent;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.2s ease;
     }
-    .btn:active { transform: scale(0.985); }
-    .btn-primary { background: #ffffff; color: #09090b; }
-    .btn-primary:hover { opacity: 0.92; }
-    .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #fae09b 0%, #d4a040 100%);
+      color: #1e1305;
+      box-shadow: 0 8px 24px rgba(231, 190, 104, 0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
     .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border: 1px solid var(--border);
     }
-    .btn-secondary:hover { border-color: rgba(255,255,255,0.35); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-full { width: 100%; }
+    @media (max-width: 520px) {
+      .btn-row .btn { width: 100%; }
+    }
 
-    /* SINGLE HERO SCRATCH CARD */
+    /* ---- PHASE 1: SCRATCH CARDS ---- */
+    .scratch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 620px) {
+      .scratch-grid.two { grid-template-columns: 1fr 1fr; }
+    }
     .scratch-slot {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      max-width: 420px;
-      margin: 18px auto 0;
+      gap: 8px;
     }
     .scratch-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted);
-      padding: 0 2px;
     }
-    .scratch-badge { font-weight: 700; color: #7dd3fc; }
-    .scratch-badge.done { color: #6ee7b7; }
+    .scratch-badge {
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(231, 190, 104, 0.12);
+      border: 1px solid rgba(231, 190, 104, 0.3);
+      color: var(--gold-bright);
+    }
+    .scratch-badge.done {
+      background: rgba(94, 234, 212, 0.14);
+      border-color: rgba(94, 234, 212, 0.4);
+      color: var(--ok);
+    }
     .scratch-box {
       position: relative;
-      height: 340px;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.09), transparent 68%), #141720;
+      border: 1.5px solid rgba(231, 190, 104, 0.35);
+      background: #0c1428;
+      min-height: 290px;
       user-select: none;
       -webkit-user-select: none;
     }
     .scratch-box.revealed {
-      border-color: rgba(16, 185, 129, 0.45);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.14);
+      border-color: rgba(94, 234, 212, 0.55);
+      box-shadow: 0 0 28px rgba(231, 190, 104, 0.16);
     }
     .gift-under {
-      position: absolute;
-      inset: 0;
+      padding: 16px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 18px 20px;
-      pointer-events: none;
+      min-height: 290px;
+      gap: 8px;
     }
     .gift-photo-wrap {
-      width: 176px;
-      height: 176px;
-      border-radius: 18px;
+      width: 100%;
+      height: 152px;
+      border-radius: 12px;
       overflow: hidden;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
-      background: #141720;
-      border: 1px solid rgba(255,255,255,0.12);
+      padding: 6px;
     }
     .gift-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      border-radius: 8px;
+    }
+    .gift-photo.contain {
+      object-fit: contain;
     }
     .gift-title {
-      font-size: 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
       font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 6px;
-      line-height: 1.25;
+      color: #fffaf0;
+      margin-top: 2px;
     }
     .gift-desc {
-      font-size: 13px;
-      color: #cbd5e1;
+      font-size: 12.5px;
       line-height: 1.45;
+      color: var(--muted);
       margin: 0;
     }
     .gift-eta {
-      margin-top: 10px;
+      display: inline-block;
+      margin-top: 2px;
       font-size: 10.5px;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #7dd3fc;
-      font-weight: 600;
+      color: var(--gold-bright);
+      background: rgba(231, 190, 104, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
     .scratch-canvas {
       position: absolute;
@@ -219,131 +529,225 @@
       cursor: crosshair;
       transition: opacity 0.45s ease;
     }
-    .scratch-canvas.gone { opacity: 0; pointer-events: none; }
+    .scratch-canvas.gone {
+      opacity: 0;
+      pointer-events: none;
+    }
     .skip-link {
       align-self: flex-end;
       background: none;
       border: none;
-      color: #6b7280;
-      font-size: 11px;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
       cursor: pointer;
       padding: 2px 4px;
-      text-decoration: underline;
     }
-    .skip-link.hidden { display: none; }
 
-    /* QUIZ */
-    .progress { display: flex; gap: 8px; margin-bottom: 20px; }
-    .seg { height: 4px; flex: 1; border-radius: 99px; background: rgba(255,255,255,0.1); }
-    .seg.done { background: var(--ok); }
-    .seg.active { background: var(--accent); }
-    .options { display: grid; gap: 10px; margin-top: 16px; }
+    /* ---- PHASE 2: RAILWAY PROGRESS & QUIZ ---- */
+    .rail-progress {
+      position: relative;
+      margin: 4px 0 22px;
+      padding-top: 18px;
+    }
+    .rail-line {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+    .rail-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rail-loco {
+      position: absolute;
+      top: 0;
+      left: 0%;
+      transform: translateX(-50%);
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      color: var(--gold-bright);
+      filter: drop-shadow(0 0 8px rgba(231, 190, 104, 0.65));
+    }
+    .rail-stops {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .rail-stops span.active { color: var(--gold-bright); font-weight: 700; }
+    .rail-stops span.done { color: var(--ok); }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
     .opt {
+      appearance: none;
       width: 100%;
       text-align: left;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(231, 190, 104, 0.22);
       border-radius: 14px;
-      font-size: 14.5px;
-      cursor: pointer;
+      padding: 14px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      min-height: 54px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
-    .opt:hover { border-color: var(--border-strong); background: #1d2332; }
-    .opt.right { border-color: var(--ok); background: var(--ok-soft); }
-    .opt.wrong { border-color: var(--err); background: var(--err-soft); }
-    .opt-key {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: rgba(255,255,255,0.07);
+    .opt:active { transform: scale(0.99); }
+    .opt-k {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(231, 190, 104, 0.14);
+      color: var(--gold-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 12px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #d1d5db;
+    }
+    .opt.right {
+      background: rgba(94, 234, 212, 0.12);
+      border-color: rgba(94, 234, 212, 0.6);
+    }
+    .opt.right .opt-k { background: var(--ok); color: #09131d; }
+    .opt.wrong {
+      background: rgba(253, 164, 175, 0.1);
+      border-color: rgba(253, 164, 175, 0.55);
+      animation: shake 0.3s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
     }
     .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      min-height: 22px;
+      margin-top: 12px;
       font-size: 13.5px;
-      display: none;
+      line-height: 1.45;
+      color: var(--muted);
     }
-    .feedback.show { display: block; }
-    .feedback.ok { background: var(--ok-soft); border: 1px solid rgba(16,185,129,0.3); color: #a7f3d0; }
-    .feedback.err { background: var(--err-soft); border: 1px solid rgba(244,63,94,0.3); color: #fecdd3; }
+    .feedback.ok { color: var(--ok); }
+    .feedback.err { color: var(--err); }
 
-    /* UNLOCKED */
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 18px 0; }
-    @media (min-width: 560px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    /* ---- PHASE 3: UNLOCKED ---- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+    @media (min-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
     .mini {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(231, 190, 104, 0.2);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mini b { font-size: 13.5px; color: var(--gold-bright); }
+    .mini span { font-size: 12.5px; line-height: 1.45; color: #c4cfe4; }
+
+    .step-box {
+      background: rgba(7, 11, 23, 0.52);
+      border: 1px solid rgba(231, 190, 104, 0.18);
       border-radius: 14px;
       padding: 14px;
-    }
-    .mini b { display: block; font-size: 14px; margin-bottom: 4px; color: var(--text); }
-    .mini span { font-size: 12.5px; color: var(--muted); display: block; }
-    .step-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
       margin-bottom: 10px;
     }
-    .step-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fffaf0;
+      margin-bottom: 6px;
+    }
     .code-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #090b10;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
+      gap: 8px;
       margin-top: 8px;
+      background: #070b15;
+      border: 1px solid rgba(231, 190, 104, 0.22);
+      border-radius: 10px;
+      padding: 8px 10px;
     }
     .code-row code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 12px;
-      color: #e5e7eb;
+      flex: 1;
+      min-width: 0;
       overflow-x: auto;
       white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--gold-bright);
     }
     .copy-btn {
       flex-shrink: 0;
-      background: rgba(255,255,255,0.08);
-      color: #f3f4f6;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 600;
+      background: rgba(231, 190, 104, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(231, 190, 104, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .copy-btn:hover { background: rgba(255,255,255,0.16); }
+
     details {
       margin-top: 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(231, 190, 104, 0.18);
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 12px 14px;
     }
-    summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--text); }
-    details ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    summary {
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    details ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
     details li { margin-bottom: 6px; }
-    .hidden { display: none !important; }
+    details code {
+      background: rgba(231, 190, 104, 0.12);
+      color: var(--gold-bright);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
     .foot {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(231, 190, 104, 0.18);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -355,85 +759,232 @@
     .link-btn {
       background: none;
       border: none;
-      color: var(--muted);
+      color: var(--gold);
       text-decoration: underline;
       font-size: 12px;
       cursor: pointer;
       padding: 0;
     }
-    .fade { animation: fadeIn 0.35s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+    .hidden { display: none !important; }
+    .fade { animation: fadeIn 0.42s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
-  <canvas id="confetti" class="hidden"></canvas>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="confetti" class="hidden" aria-hidden="true"></canvas>
+
+  <!-- POLAR EXPRESS SWEEP TRANSITION -->
+  <div id="train-overlay" aria-hidden="true">
+    <div class="train-track">
+      <div class="train-runner"><svg viewBox="0 0 380 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="beam" x1="332" y1="42" x2="380" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE699" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFE699" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="goldBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5D585"/>
+      <stop offset="100%" stop-color="#B6822A"/>
+    </linearGradient>
+  </defs>
+  <!-- Headlight beam -->
+  <polygon points="332,38 380,18 380,66 332,48" fill="url(#beam)"/>
+  <!-- Steam puffs -->
+  <circle cx="294" cy="14" r="9" fill="#FFF7DF" opacity="0.55"/>
+  <circle cx="275" cy="11" r="11" fill="#FFF7DF" opacity="0.4"/>
+  <circle cx="252" cy="9" r="13" fill="#FFF7DF" opacity="0.25"/>
+  <circle cx="226" cy="10" r="10" fill="#FFF7DF" opacity="0.16"/>
+  <!-- Coach 2 -->
+  <rect x="12" y="28" width="94" height="32" rx="4" fill="#1A2947" stroke="url(#goldBody)" stroke-width="2"/>
+  <rect x="20" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
+  <rect x="40" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
+  <rect x="60" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
+  <rect x="80" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
+  <line x1="12" y1="53" x2="106" y2="53" stroke="#E7C16B" stroke-width="1.5"/>
+  <!-- Coach 1 -->
+  <rect x="116" y="28" width="94" height="32" rx="4" fill="#1A2947" stroke="url(#goldBody)" stroke-width="2"/>
+  <rect x="124" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
+  <rect x="144" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
+  <rect x="164" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
+  <rect x="184" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
+  <line x1="116" y1="53" x2="210" y2="53" stroke="#E7C16B" stroke-width="1.5"/>
+  <!-- Couplers -->
+  <rect x="106" y="48" width="10" height="4" fill="#C9963B"/>
+  <rect x="210" y="48" width="10" height="4" fill="#C9963B"/>
+  <!-- Locomotive -->
+  <rect x="220" y="22" width="38" height="38" rx="3" fill="#15223B" stroke="url(#goldBody)" stroke-width="2"/>
+  <rect x="228" y="29" width="18" height="13" rx="2" fill="#FFE28A"/>
+  <rect x="216" y="18" width="46" height="5" rx="2" fill="url(#goldBody)"/>
+  <rect x="258" y="32" width="66" height="28" rx="4" fill="#182745" stroke="url(#goldBody)" stroke-width="2"/>
+  <rect x="298" y="18" width="12" height="14" rx="2" fill="url(#goldBody)"/>
+  <rect x="295" y="15" width="18" height="4" rx="1.5" fill="#F5D585"/>
+  <path d="M272 32C272 26 286 26 286 32Z" fill="url(#goldBody)"/>
+  <polygon points="324,60 342,60 324,44" fill="url(#goldBody)"/>
+  <circle cx="328" cy="42" r="4" fill="#FFF3BD"/>
+  <!-- Wheels -->
+  <circle cx="30" cy="63" r="6" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
+  <circle cx="88" cy="63" r="6" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
+  <circle cx="134" cy="63" r="6" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
+  <circle cx="192" cy="63" r="6" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
+  <circle cx="240" cy="63" r="7.5" fill="#0D1424" stroke="#F5D585" stroke-width="2.2"/>
+  <circle cx="268" cy="63" r="7.5" fill="#0D1424" stroke="#F5D585" stroke-width="2.2"/>
+  <circle cx="294" cy="63" r="7.5" fill="#0D1424" stroke="#F5D585" stroke-width="2.2"/>
+  <circle cx="316" cy="64" r="5.5" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
+</svg></div>
+    </div>
+    <div class="train-caption">Tutti a bordo · Prima Classe</div>
+  </div>
+
   <div class="wrap">
     <div class="topbar">
-      <span><span id="status-dot" class="dot"></span><span id="status-txt">Fase 1 · Scarta il regalo</span></span>
-      <span>Natale 2026 · Edo</span>
+      <span class="topbar-left"><span id="status-dot" class="dot"></span><span id="status-txt">Biglietto pronto · Imbarco</span></span>
+      <span class="topbar-right">Polar Express · Edo</span>
     </div>
 
-    <!-- FASE 1: GRATTA LA NAVICELLA STAR WARS -->
-    <section id="view-scratch" class="card fade">
-      <div class="pill">Consegna in viaggio · Scarta subito</div>
-      <h1>Buon Natale, Edo.</h1>
-      <p class="lead">
-        Il pacco fisico sta viaggiando nell'iperspazio (i corrieri sotto Natale non fanno la rotta di Kessel in 12 parsec), ma puoi scartarlo subito qui. <strong>Gratta la carta col dito</strong>, poi sblocca il secondo regalo pensato per il tuo 2027 in NAM Studio.
-      </p>
+    <!-- FASE 0: IMBARCO POLAR EXPRESS -->
+    <section id="view-board" class="card fade">
+      <div class="board-stage">
+        <div class="board-kicker"><svg class="train-mini" viewBox="0 0 64 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 19H57V21.5H5V19Z" fill="currentColor"/>
+  <path d="M12 10H36V19H12V10Z" fill="currentColor"/>
+  <path d="M36 7H48V19H36V7Z" fill="currentColor"/>
+  <path d="M34 5.5H50V7.5H34V5.5Z" fill="currentColor"/>
+  <path d="M16 4H21V10H16V4Z" fill="currentColor"/>
+  <path d="M14.5 3H22.5V4.8H14.5V3Z" fill="currentColor"/>
+  <path d="M25 7.5C25 6.4 26.2 5.5 27.6 5.5C29 5.5 30.2 6.4 30.2 7.5V10H25V7.5Z" fill="currentColor"/>
+  <path d="M6 19L12 13V19H6Z" fill="currentColor"/>
+  <rect x="39" y="9.5" width="6" height="4.5" rx="0.8" fill="#121c33"/>
+  <circle cx="17" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="25" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="33" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="43" cy="21" r="3.2" fill="currentColor"/>
+  <circle cx="51" cy="21" r="2.4" fill="currentColor"/>
+</svg><span>Biglietto d'Oro · N° 002</span></div>
 
-      <div class="scratch-slot">
-        <div class="scratch-head">
-          <span>Pacco #01 · La Galassia</span>
-          <span id="badge-0" class="scratch-badge">Da grattare</span>
-        </div>
-        <div id="box-0" class="scratch-box">
-          <div class="gift-under">
-            <div class="gift-photo-wrap">
-              <img class="gift-photo" src="img/starwars.jpg" alt="Navicella Star Wars da esposizione" />
-            </div>
-            <div class="gift-title">Navicella Star Wars da Scrivania</div>
-            <p class="gift-desc">In arrivo per fare la guardia alla tua postazione. Pronta a decollare appena arriva il corriere.</p>
-            <div class="gift-eta">In arrivo a casa</div>
+        <div id="golden-ticket" class="golden-ticket" onclick="boardTrain()" role="button" tabindex="0" aria-label="Obliterare il biglietto e salire a bordo">
+          <div class="gt-top">
+            <span style="display:inline-flex;align-items:center;gap:6px;"><svg class="train-mini" viewBox="0 0 64 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 19H57V21.5H5V19Z" fill="currentColor"/>
+  <path d="M12 10H36V19H12V10Z" fill="currentColor"/>
+  <path d="M36 7H48V19H36V7Z" fill="currentColor"/>
+  <path d="M34 5.5H50V7.5H34V5.5Z" fill="currentColor"/>
+  <path d="M16 4H21V10H16V4Z" fill="currentColor"/>
+  <path d="M14.5 3H22.5V4.8H14.5V3Z" fill="currentColor"/>
+  <path d="M25 7.5C25 6.4 26.2 5.5 27.6 5.5C29 5.5 30.2 6.4 30.2 7.5V10H25V7.5Z" fill="currentColor"/>
+  <path d="M6 19L12 13V19H6Z" fill="currentColor"/>
+  <rect x="39" y="9.5" width="6" height="4.5" rx="0.8" fill="#121c33"/>
+  <circle cx="17" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="25" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="33" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="43" cy="21" r="3.2" fill="currentColor"/>
+  <circle cx="51" cy="21" r="2.4" fill="currentColor"/>
+</svg> Polar Express · Prima Classe</span>
+            <span>N° 002</span>
           </div>
-          <canvas id="canvas-0" class="scratch-canvas"></canvas>
+          <div class="gt-body">
+            <div class="gt-pill">Passeggero · Edo</div>
+            <div class="gt-title">In arrivo dall'iperspazio. Ma si scarta oggi.</div>
+            <p class="gt-sub">Obliterare questo biglietto per salire in Prima Classe: gratta il tuo regalo e supera 3 fermate per sbloccare il kit AI locale per il tuo Mac Studio.</p>
+          </div>
+          <div class="gt-foot">
+            <span>✦ Corsa speciale · Prima Classe ✦</span>
+            <span>Matteo</span>
+          </div>
+          <div class="punch-mark">
+            <span class="star">✦</span>
+            <span>VALIDO</span>
+          </div>
         </div>
-        <button id="skip-0" class="skip-link" onclick="revealCard()">Rivela subito</button>
-      </div>
 
-      <div class="btn-row" style="align-items:center; justify-content:space-between; margin-top:22px;">
-        <span id="scratch-hint" style="font-size:13px; color:var(--muted);">Gratta la carta per continuare</span>
-        <button id="btn-to-quiz" class="btn btn-primary" disabled onclick="startQuiz()">Sblocca il 2° regalo (AI NAM)</button>
+        <button id="btn-board" class="btn btn-primary btn-full" onclick="boardTrain()">
+          ✦ Obliterare il Biglietto · Sali a bordo ✦
+        </button>
+        <div class="board-hint">Tocca il biglietto per far partire il treno e scartare i regali.</div>
       </div>
     </section>
 
-    <!-- FASE 2: QUIZ CRIPTICO -->
+    <!-- FASE 1: GRATTA I REGALI -->
+    <section id="view-scratch" class="card fade hidden">
+      <div class="pill">Carrozza Prima Classe · Scarta ora</div>
+      <h1>Benvenuto a bordo, Edo.</h1>
+      <p class="lead">Il pacco fisico sta viaggiando nell'iperspazio, ma puoi scartarlo subito qui. <strong>Gratta la carta dorata col dito</strong>, poi sblocca il secondo regalo pensato per il tuo Mac Studio e il tuo 2027 in NAM Studio.</p>
+
+      <div class="scratch-grid one">
+        <div class="scratch-slot">
+          <div class="scratch-head">
+            <span>Pacco #01 · La Galassia</span>
+            <span id="badge-0" class="scratch-badge">Da grattare</span>
+          </div>
+          <div id="box-0" class="scratch-box">
+            <div class="gift-under">
+              <div class="gift-photo-wrap">
+                <img class="gift-photo" src="img/starwars.jpg" alt="Navicella Star Wars da Scrivania" />
+              </div>
+              <div class="gift-title">Navicella Star Wars da Scrivania</div>
+              <p class="gift-desc">In arrivo per fare la guardia alla tua postazione accanto al Mac Studio. Pronta a decollare appena arriva il corriere.</p>
+              <div class="gift-eta">In arrivo a casa</div>
+            </div>
+            <canvas id="canvas-0" class="scratch-canvas"></canvas>
+          </div>
+          <button id="skip-0" class="skip-link" onclick="revealCard(0)">Rivela subito</button>
+        </div>
+      </div>
+
+      <div class="btn-row" style="align-items:center; justify-content:space-between;">
+        <span id="scratch-hint" style="font-size:13px; color:var(--muted);">Gratta la carta per continuare</span>
+        <button id="btn-to-quiz" class="btn btn-primary" disabled onclick="startQuiz()">Sblocca il 2° regalo (AI NAM) ✦</button>
+      </div>
+    </section>
+
+    <!-- FASE 2: QUIZ DEL CAPOTRENO -->
     <section id="view-quiz" class="card fade hidden">
-      <div class="progress">
-        <div id="seg-0" class="seg"></div>
-        <div id="seg-1" class="seg"></div>
-        <div id="seg-2" class="seg"></div>
+      <div class="rail-progress">
+        <div id="rail-loco" class="rail-loco"><svg class="train-mini" viewBox="0 0 64 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 19H57V21.5H5V19Z" fill="currentColor"/>
+  <path d="M12 10H36V19H12V10Z" fill="currentColor"/>
+  <path d="M36 7H48V19H36V7Z" fill="currentColor"/>
+  <path d="M34 5.5H50V7.5H34V5.5Z" fill="currentColor"/>
+  <path d="M16 4H21V10H16V4Z" fill="currentColor"/>
+  <path d="M14.5 3H22.5V4.8H14.5V3Z" fill="currentColor"/>
+  <path d="M25 7.5C25 6.4 26.2 5.5 27.6 5.5C29 5.5 30.2 6.4 30.2 7.5V10H25V7.5Z" fill="currentColor"/>
+  <path d="M6 19L12 13V19H6Z" fill="currentColor"/>
+  <rect x="39" y="9.5" width="6" height="4.5" rx="0.8" fill="#121c33"/>
+  <circle cx="17" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="25" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="33" cy="21" r="2.8" fill="currentColor"/>
+  <circle cx="43" cy="21" r="3.2" fill="currentColor"/>
+  <circle cx="51" cy="21" r="2.4" fill="currentColor"/>
+</svg></div>
+        <div class="rail-line"><div id="rail-fill" class="rail-fill"></div></div>
+        <div class="rail-stops">
+          <span id="stop-0">Fermata 1</span>
+          <span id="stop-1">Fermata 2</span>
+          <span id="stop-2">Fermata 3</span>
+        </div>
       </div>
       <div id="q-tag" class="pill">Chiave 01 / 03</div>
       <h2 id="q-title"></h2>
       <div id="q-options" class="options"></div>
       <div id="q-feedback" class="feedback"></div>
       <div class="btn-row">
-        <button id="btn-next" class="btn btn-primary hidden" onclick="nextQuestion()">Prossima chiave</button>
+        <button id="btn-next" class="btn btn-primary hidden" onclick="nextQuestion()">Prossima fermata</button>
       </div>
     </section>
 
-    <!-- FASE 3: GUIDA AI LOCALE PER NAM STUDIO -->
+    <!-- FASE 3: STUDIO AI LOCALE SBLOCCATO -->
     <section id="view-unlocked" class="card fade hidden">
-      <div class="pill ok">Manuale sbloccato · Salva questa pagina</div>
+      <div class="pill ok">Destinazione raggiunta · Salva questa pagina</div>
       <h1>Benvenuto al comando dell'AI di NAM, Edo.</h1>
-      <p class="lead">
-        Visto che prenderai in mano tutta la parte AI di <strong>NAM Studio</strong> (e hai appena preso il Mac Studio), ecco il tuo kit completo: LLM testuale privato (Qwen 3.5), immagini, voiceover in italiano, B-roll, video con audio e musica 100% in locale.
-      </p>
+      <p class="lead">Visto che prenderai in mano tutta la parte AI di <strong>NAM Studio</strong> (e hai appena preso il Mac Studio), ecco il tuo kit completo: LLM testuale privato (Qwen 3.5), immagini, voiceover in italiano, B-roll, video con audio e musica 100% in locale.</p>
 
       <div class="btn-row">
         <a class="btn btn-primary" href="studio-ai-nam-edo-2026.zip" download>Scarica guida e script (.zip)</a>
-        <button class="btn btn-secondary" id="btn-copy-url" onclick="copyUrl()">Copia questo link</button>
+        <button class="btn btn-secondary" id="btn-copy-url" onclick="copyUrl()">Copia link per il Mac Studio</button>
       </div>
 
       <div class="grid-2">
@@ -459,16 +1010,16 @@
         </div>
       </div>
 
-      <h2>Come partire in 3 passi</h2>
+      <h2>Come si accende in 3 passi</h2>
 
       <div class="step-box">
         <div class="step-title">1. Apri la guida completa dentro lo zip (GUIDA-EDO-AI-LOCALE.md)</div>
-        <p style="margin:0; font-size:13px;">Trovi la tabella modelli, i requisiti hardware (Mac 64-128 GB, portatile con piano B RunPod, oppure PC NVIDIA) e il flusso creativo NAM in 5 step.</p>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Trovi la tabella modelli, i comandi per il tuo Mac Studio e il flusso creativo NAM in 5 step.</p>
       </div>
 
       <div class="step-box">
-        <div class="step-title">2. Installazione automatica su Mac Apple Silicon + SSD esterno</div>
-        <p style="margin:0; font-size:13px;">Se hai meno di 64 GB di RAM aggiungi <code>--solo-audio</code> per partire in 10 minuti con voce e musica.</p>
+        <div class="step-title">2. Installazione automatica su Mac Studio + SSD esterno</div>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Rileva in automatico la RAM del Mac Studio e installa Ollama + Qwen 3.5, motori voce, ComfyUI e modelli video sull'SSD.</p>
         <div class="code-row">
           <code id="cmd-install">./installa.sh /Volumes/NOME_DEL_TUO_SSD</code>
           <button class="copy-btn" onclick="copyText('cmd-install', this)">Copia</button>
@@ -476,7 +1027,7 @@
       </div>
 
       <div class="step-box">
-        <div class="step-title">3. Comandi pronti da Terminale</div>
+        <div class="step-title">3. Apri un nuovo Terminale e usa i tre comandi</div>
         <div class="code-row">
           <code id="cmd-chat">chat</code>
           <button class="copy-btn" onclick="copyText('cmd-chat', this)">Copia</button>
@@ -494,58 +1045,127 @@
       <details>
         <summary>Regole d'oro per le creatività AI di NAM Studio</summary>
         <ul>
+          <li><strong>LLM privato con interfaccia grafica:</strong> oltre al comando <code>chat</code> da Terminale, scarica gratis <strong>LM Studio</strong> (<code>lmstudio.ai</code>) per avere una chat stile ChatGPT 100% offline.</li>
           <li><strong>Angle prima del prompt:</strong> l'AI moltiplica un buon hook, non salva un'idea debole.</li>
           <li><strong>Niente testo generato nei video:</strong> genera immagini e clip pulite, le scritte si aggiungono sempre in montaggio.</li>
           <li><strong>Export standard:</strong> 720p, 25/30 fps, codec <code>yuv420p</code> e audio AAC stereo per zero problemi su Meta e iOS.</li>
-          <li><strong>Locale vs Cloud:</strong> locale per tutto il volume (voiceover, B-roll, varianti hook, musica); cloud solo per le clip parlate complesse da 15-30 s.</li>
         </ul>
       </details>
 
       <div class="foot">
-        <span>Salva questo link nei preferiti: resta sempre qui.</span>
-        <span><button class="link-btn" onclick="resetAll()">Rigioca dall'inizio</button> · <strong>Buon Natale, Matteo</strong></span>
+        <span>Salva questo link nei preferiti del Mac Studio: resta sempre qui.</span>
+        <span><button class="link-btn" onclick="resetAll()">Rigioca il viaggio</button> · <strong>Matteo</strong></span>
       </div>
     </section>
   </div>
 
   <script>
-    let revealed = false;
-
-    const QUESTIONS = [
-      {
-        tag: "Chiave 01 / 03 · La Forza",
-        title: "Può fare la rotta di Kessel in meno di dodici parsec, sta per atterrare sulla tua scrivania e non consuma carburante. Cosa serve preparare prima che arrivi?",
-        options: [
-          { k: "A", t: "Un manuale tradotto in Huttese", ok: false, msg: "Nessun traduttore richiesto, parla già la lingua della scrivania. Riprova." },
-          { k: "B", t: "Lo spazio libero in prima fila sulla scrivania", ok: true, msg: "Esatto. Fai spazio: il lato oscuro del disordine non è ammesso." },
-          { k: "C", t: "Un pacco di batterie stilo", ok: false, msg: "Niente batterie, va avanti a pura forza estetica. Riprova." }
-        ]
-      },
-      {
-        tag: "Chiave 02 / 03 · Lo Stack AI",
-        title: "Immagini, voiceover in italiano, B-roll, video con audio e musica. Quanti abbonamenti mensili ti servono per farli girare in locale quando prendi in mano l'AI di NAM?",
-        options: [
-          { k: "A", t: "Zero: girano tutti open-source in locale", ok: true, msg: "Centrato. Zero crediti bruciati per prove, voiceover e B-roll." },
-          { k: "B", t: "Almeno sei abbonamenti diversi", ok: false, msg: "Quello era il vecchio mondo. Ora abbiamo lo stack locale. Riprova." },
-          { k: "C", t: "Dipende dai crediti rimasti a fine mese", ok: false, msg: "In locale i crediti non finiscono mai. Riprova." }
-        ]
-      },
-      {
-        tag: "Chiave 03 / 03 · La Missione 2027",
-        title: "Nel 2027 tutta la parte AI di NAM Studio passa dalle tue mani. Qual è la regola d'oro prima di generare qualsiasi creatività AI?",
-        options: [
-          { k: "A", t: "Premere genera e pubblicare subito", ok: false, msg: "Così finisce nel lato oscuro del CPA alto. Riprova." },
-          { k: "B", t: "Partire sempre da angle e hook, poi usare l'AI come turbo creativo", ok: true, msg: "Accesso confermato, Maestro Jedi dell'AI." },
-          { k: "C", t: "Mettere più effetti speciali possibili", ok: false, msg: "L'effetto speciale non converte senza un buon gancio. Riprova." }
-        ]
-      }
-    ];
-
+    const STORAGE_KEY = "edo_polar_unlocked_v2";
+    const CARD_COUNT = 1;
+    const REVEALED = Array(CARD_COUNT).fill(false);
+    const QUESTIONS = [{"tag": "Fermata 01 / 03 · La Forza", "title": "Può fare la rotta di Kessel in meno di dodici parsec, sta per atterrare sulla tua scrivania e non consuma carburante. Cosa serve preparare prima che arrivi?", "options": [{"k": "A", "t": "Un manuale tradotto in Huttese", "ok": false, "msg": "Nessun traduttore richiesto, parla già la lingua della scrivania. Riprova."}, {"k": "B", "t": "Lo spazio libero in prima fila sulla scrivania", "ok": true, "msg": "Esatto. Fai spazio: il lato oscuro del disordine non è ammesso."}, {"k": "C", "t": "Un pacco di batterie stilo", "ok": false, "msg": "Niente batterie, va avanti a pura forza estetica. Riprova."}]}, {"tag": "Fermata 02 / 03 · Lo Stack AI", "title": "LLM privato, immagini, voiceover in italiano, B-roll, video con audio e musica. Quanti abbonamenti mensili ti servono per farli girare sul tuo Mac Studio?", "options": [{"k": "A", "t": "Zero: girano tutti open-source in locale", "ok": true, "msg": "Centrato. Zero crediti bruciati per LLM privati, voiceover e B-roll."}, {"k": "B", "t": "Almeno sei abbonamenti diversi", "ok": false, "msg": "Quello era il vecchio mondo. Ora abbiamo lo stack locale. Riprova."}, {"k": "C", "t": "Dipende dai crediti rimasti a fine mese", "ok": false, "msg": "In locale i crediti non finiscono mai. Riprova."}]}, {"tag": "Fermata 03 / 03 · La Missione 2027", "title": "Nel 2027 tutta la parte AI di NAM Studio passa dalle tue mani. Qual è la regola d'oro prima di generare qualsiasi creatività AI?", "options": [{"k": "A", "t": "Premere genera e pubblicare subito", "ok": false, "msg": "Così finisce nel lato oscuro del CPA alto. Riprova."}, {"k": "B", "t": "Partire sempre da angle e hook, poi usare l'AI come turbo creativo", "ok": true, "msg": "Accesso confermato, Maestro Jedi dell'AI."}, {"k": "C", "t": "Mettere più effetti speciali possibili", "ok": false, "msg": "L'effetto speciale non converte senza un buon gancio. Riprova."}]}];
     let idx = 0;
     let locked = false;
+    let boarding = false;
+    let scratchReady = false;
+
+    /* ---- SNOWFALL BACKGROUND ---- */
+    (function initSnow() {
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const flakes = [];
+      const count = window.innerWidth < 600 ? 38 : 58;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.2 + 0.8,
+          vy: Math.random() * 0.55 + 0.25,
+          vx: (Math.random() - 0.5) * 0.35,
+          gold: Math.random() < 0.35,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.phase += 0.012) * 0.22;
+          if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+          if (f.x > w + 6) f.x = -6;
+          if (f.x < -6) f.x = w + 6;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.gold ? "rgba(250, 224, 155, 0.58)" : "rgba(255, 255, 255, 0.42)";
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+    /* ---- GOLD SPARKLES / CONFETTI ---- */
+    function launchSparkles(intensity) {
+      const canvas = document.getElementById("confetti");
+      canvas.classList.remove("hidden");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width = window.innerWidth;
+      const h = canvas.height = window.innerHeight;
+      const n = intensity === "big" ? 95 : 42;
+      const colors = ["#fae09b", "#e7be68", "#fff6d6", "#5eead4", "#c89436"];
+      const parts = [];
+      for (let i = 0; i < n; i++) {
+        parts.push({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: intensity === "big" ? -10 - Math.random() * 140 : h * 0.42,
+          vx: (Math.random() - 0.5) * (intensity === "big" ? 5 : 7),
+          vy: intensity === "big" ? (2 + Math.random() * 4.5) : (-5 + Math.random() * 4),
+          s: 3 + Math.random() * 5,
+          c: colors[i % colors.length],
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.16,
+          life: 1
+        });
+      }
+      let frame = 0;
+      function step() {
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        for (const p of parts) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.11;
+          p.rot += p.vr;
+          p.life -= intensity === "big" ? 0.008 : 0.018;
+          if (p.life > 0 && p.y < h + 20) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.c;
+            ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65);
+            ctx.restore();
+          }
+        }
+        if (alive && frame++ < 190) requestAnimationFrame(step);
+        else canvas.classList.add("hidden");
+      }
+      step();
+    }
 
     function show(id) {
-      ["view-scratch", "view-quiz", "view-unlocked"].forEach(v => {
+      ["view-board", "view-scratch", "view-quiz", "view-unlocked"].forEach(v => {
         document.getElementById(v).classList.toggle("hidden", v !== id);
       });
     }
@@ -555,28 +1175,71 @@
       document.getElementById("status-dot").classList.toggle("unlocked", !!isUnlocked);
     }
 
-    function initScratch() {
-      const canvas = document.getElementById("canvas-0");
-      const box = document.getElementById("box-0");
+    /* ---- PHASE 0 -> PHASE 1: BOARDING ANIMATION ---- */
+    function boardTrain() {
+      if (boarding) return;
+      boarding = true;
+      if (navigator.vibrate) navigator.vibrate([25, 40, 20]);
+      document.getElementById("golden-ticket").classList.add("punched");
+      document.getElementById("btn-board").disabled = true;
+      launchSparkles("mini");
+
+      setTimeout(() => {
+        const ov = document.getElementById("train-overlay");
+        ov.classList.add("active");
+        setTimeout(() => {
+          show("view-scratch");
+          setTopStatus("Carrozza 1 · Scarta il regalo", false);
+          requestAnimationFrame(() => {
+            if (!scratchReady) {
+              setupAllScratches();
+              scratchReady = true;
+            }
+          });
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }, 650);
+        setTimeout(() => {
+          ov.classList.remove("active");
+          boarding = false;
+        }, 1200);
+      }, 420);
+    }
+
+    /* ---- SCRATCH ENGINE ---- */
+    function setupAllScratches() {
+      initScratch(0, "\u2726 GRATTA COL DITO \u2726", "Pacco #01 \u00b7 La Galassia");
+    }
+
+    function initScratch(cardIndex, labelTop, labelSub) {
+      const canvas = document.getElementById("canvas-" + cardIndex);
+      const box = document.getElementById("box-" + cardIndex);
       const rect = box.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(rect.width, 280);
-      const h = Math.max(rect.height, 320);
+      const w = Math.max(rect.width, 260);
+      const h = Math.max(rect.height, 290);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       ctx.scale(dpr, dpr);
 
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#1c2738");
-      grad.addColorStop(0.35, "#2f4a6d");
-      grad.addColorStop(0.55, "#5c89b8");
-      grad.addColorStop(0.8, "#29405e");
-      grad.addColorStop(1, "#161f2d");
+      if (cardIndex === 0) {
+        grad.addColorStop(0, "#5c4014");
+        grad.addColorStop(0.32, "#a87c2b");
+        grad.addColorStop(0.52, "#e8c470");
+        grad.addColorStop(0.75, "#9c6e21");
+        grad.addColorStop(1, "#4a320e");
+      } else {
+        grad.addColorStop(0, "#14233f");
+        grad.addColorStop(0.35, "#28436e");
+        grad.addColorStop(0.55, "#4c74a8");
+        grad.addColorStop(0.8, "#1f3458");
+        grad.addColorStop(1, "#0f1a30");
+      }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.strokeStyle = "rgba(255, 248, 225, 0.14)";
       ctx.lineWidth = 1;
       for (let x = -h; x < w + h; x += 14) {
         ctx.beginPath();
@@ -585,13 +1248,13 @@
         ctx.stroke();
       }
 
-      ctx.fillStyle = "rgba(255,255,255,0.94)";
-      ctx.font = "700 16px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillStyle = "rgba(255, 250, 238, 0.96)";
+      ctx.font = "700 16px 'Cinzel', Georgia, serif";
       ctx.textAlign = "center";
-      ctx.fillText("GRATTA QUI", w / 2, h / 2 - 6);
-      ctx.fillStyle = "rgba(255,255,255,0.7)";
-      ctx.font = "500 12.5px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("Pacco #01 · La Galassia", w / 2, h / 2 + 16);
+      ctx.fillText(labelTop, w / 2, h / 2 - 8);
+      ctx.fillStyle = "rgba(255, 246, 224, 0.82)";
+      ctx.font = "500 12.5px 'Plus Jakarta Sans', -apple-system, sans-serif";
+      ctx.fillText(labelSub, w / 2, h / 2 + 16);
 
       let drawing = false;
       let last = null;
@@ -606,66 +1269,89 @@
         ctx.globalCompositeOperation = "destination-out";
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.lineWidth = 46;
+        ctx.lineWidth = 44;
         ctx.beginPath();
         if (last) {
           ctx.moveTo(last.x, last.y);
           ctx.lineTo(p.x, p.y);
           ctx.stroke();
         } else {
-          ctx.arc(p.x, p.y, 23, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, 22, 0, Math.PI * 2);
           ctx.fill();
         }
         last = p;
         strokes++;
-        if (strokes % 10 === 0) checkProgress();
+        if (strokes % 9 === 0) checkProgress();
       }
 
       function checkProgress() {
-        if (revealed) return;
+        if (REVEALED[cardIndex]) return;
         const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let cleared = 0;
-        let total = 0;
-        for (let i = 3; i < data.length; i += 4 * 32) {
+        let cleared = 0, total = 0;
+        const step = 32;
+        for (let i = 3; i < data.length; i += 4 * step) {
           total++;
           if (data[i] < 128) cleared++;
         }
-        if (cleared / total >= 0.40) revealCard();
+        if (cleared / total >= 0.40) revealCard(cardIndex);
       }
 
       canvas.onpointerdown = (e) => {
-        if (revealed) return;
+        if (REVEALED[cardIndex]) return;
         canvas.setPointerCapture(e.pointerId);
         drawing = true;
         last = null;
         scratchTo(getPos(e));
       };
-      canvas.onpointermove = (e) => { if (drawing && !revealed) scratchTo(getPos(e)); };
+      canvas.onpointermove = (e) => {
+        if (!drawing || REVEALED[cardIndex]) return;
+        scratchTo(getPos(e));
+      };
       canvas.onpointerup = () => { drawing = false; last = null; checkProgress(); };
       canvas.onpointercancel = () => { drawing = false; last = null; };
     }
 
-    function revealCard() {
-      if (revealed) return;
-      revealed = true;
-      document.getElementById("canvas-0").classList.add("gone");
-      document.getElementById("box-0").classList.add("revealed");
-      const badge = document.getElementById("badge-0");
+    function revealCard(i) {
+      if (REVEALED[i]) return;
+      REVEALED[i] = true;
+      if (navigator.vibrate) navigator.vibrate(20);
+      document.getElementById("canvas-" + i).classList.add("gone");
+      document.getElementById("box-" + i).classList.add("revealed");
+      const badge = document.getElementById("badge-" + i);
       badge.textContent = "Scartato";
       badge.classList.add("done");
-      document.getElementById("skip-0").classList.add("hidden");
+      document.getElementById("skip-" + i).classList.add("hidden");
+      launchSparkles("mini");
+
+      const count = REVEALED.filter(Boolean).length;
       const hint = document.getElementById("scratch-hint");
-      hint.textContent = "Scartato! Ora sblocca il manuale AI per NAM.";
-      hint.style.color = "#6ee7b7";
-      document.getElementById("btn-to-quiz").disabled = false;
+      const btn = document.getElementById("btn-to-quiz");
+      if (count === CARD_COUNT) {
+        hint.textContent = "Scartato! Ora sblocca il kit AI per il Mac Studio.";
+        hint.style.color = "#5eead4";
+        btn.disabled = false;
+      } else {
+        hint.textContent = "Gratta anche l'altra carta (" + count + " / " + CARD_COUNT + ")";
+      }
     }
 
+    /* ---- QUIZ ---- */
     function startQuiz() {
       idx = 0;
-      setTopStatus("Fase 2 · Verifica 3 chiavi", false);
+      setTopStatus("Carrozza 2 · 3 Fermate", false);
       renderQuestion();
       show("view-quiz");
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateRail(stepIdx, completed) {
+      const pct = completed ? 100 : (stepIdx === 0 ? 10 : stepIdx === 1 ? 50 : 88);
+      document.getElementById("rail-fill").style.width = pct + "%";
+      document.getElementById("rail-loco").style.left = pct + "%";
+      for (let i = 0; i < 3; i++) {
+        const el = document.getElementById("stop-" + i);
+        el.className = (completed || i < stepIdx) ? "done" : (i === stepIdx ? "active" : "");
+      }
     }
 
     function renderQuestion() {
@@ -673,139 +1359,95 @@
       const q = QUESTIONS[idx];
       document.getElementById("q-tag").textContent = q.tag;
       document.getElementById("q-title").textContent = q.title;
-      for (let i = 0; i < 3; i++) {
-        const s = document.getElementById("seg-" + i);
-        s.className = "seg" + (i < idx ? " done" : i === idx ? " active" : "");
-      }
+      updateRail(idx, false);
+
       const fb = document.getElementById("q-feedback");
       fb.className = "feedback";
       fb.textContent = "";
       const nextBtn = document.getElementById("btn-next");
       nextBtn.classList.add("hidden");
-      nextBtn.textContent = idx === QUESTIONS.length - 1 ? "Sblocca la Guida AI NAM" : "Prossima chiave";
 
-      const box = document.getElementById("q-options");
-      box.innerHTML = "";
-      q.options.forEach((o) => {
+      const wrap = document.getElementById("q-options");
+      wrap.innerHTML = "";
+      q.options.forEach(o => {
         const b = document.createElement("button");
         b.className = "opt";
-        b.innerHTML = '<span class="opt-key">' + o.k + '</span><span>' + o.t + '</span>';
-        b.onclick = () => pick(o, b);
-        box.appendChild(b);
+        b.innerHTML = '<span class="opt-k">' + o.k + '</span><span>' + o.t + '</span>';
+        b.onclick = () => {
+          if (locked) return;
+          if (o.ok) {
+            locked = true;
+            if (navigator.vibrate) navigator.vibrate(25);
+            b.classList.add("right");
+            fb.className = "feedback ok";
+            fb.textContent = o.msg;
+            nextBtn.textContent = idx === QUESTIONS.length - 1 ? "Arriva a destinazione ✦" : "Prossima fermata";
+            nextBtn.classList.remove("hidden");
+            if (idx === QUESTIONS.length - 1) updateRail(2, true);
+          } else {
+            b.classList.remove("wrong");
+            void b.offsetWidth;
+            b.classList.add("wrong");
+            fb.className = "feedback err";
+            fb.textContent = o.msg;
+          }
+        };
+        wrap.appendChild(b);
       });
-    }
-
-    function pick(opt, btn) {
-      if (locked) return;
-      const fb = document.getElementById("q-feedback");
-      document.querySelectorAll(".opt").forEach(el => el.classList.remove("wrong"));
-      if (opt.ok) {
-        locked = true;
-        btn.classList.add("right");
-        fb.className = "feedback show ok";
-        fb.textContent = opt.msg;
-        document.getElementById("btn-next").classList.remove("hidden");
-      } else {
-        btn.classList.add("wrong");
-        fb.className = "feedback show err";
-        fb.textContent = opt.msg;
-      }
     }
 
     function nextQuestion() {
       if (idx < QUESTIONS.length - 1) {
         idx++;
         renderQuestion();
-      } else {
-        try { localStorage.setItem("edo_natale_2026_v1", "1"); } catch (e) {}
-        setTopStatus("Accesso sbloccato", true);
-        show("view-unlocked");
         window.scrollTo({ top: 0, behavior: "smooth" });
-        launchConfetti();
+      } else {
+        unlockFinal(true);
       }
     }
 
-    function launchConfetti() {
-      const c = document.getElementById("confetti");
-      c.classList.remove("hidden");
-      c.width = window.innerWidth;
-      c.height = window.innerHeight;
-      const ctx = c.getContext("2d");
-      const colors = ["#38bdf8", "#10b981", "#ffffff", "#f59e0b", "#7dd3fc"];
-      const parts = Array.from({ length: 70 }, () => ({
-        x: Math.random() * c.width,
-        y: -20 - Math.random() * 120,
-        vx: (Math.random() - 0.5) * 3,
-        vy: 2.5 + Math.random() * 3.5,
-        size: 4 + Math.random() * 5,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.15,
-        col: colors[Math.floor(Math.random() * colors.length)]
-      }));
-      let frames = 0;
-      function tick() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        parts.forEach(p => {
-          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.col;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-          ctx.restore();
-        });
-        frames++;
-        if (frames < 140) requestAnimationFrame(tick);
-        else c.classList.add("hidden");
-      }
-      tick();
+    function unlockFinal(withCelebration) {
+      try { localStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
+      setTopStatus("Destinazione raggiunta · Studio AI attivo", true);
+      show("view-unlocked");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (withCelebration) launchSparkles("big");
     }
 
     function resetAll() {
-      try { localStorage.removeItem("edo_natale_2026_v1"); } catch (e) {}
-      revealed = false;
-      document.getElementById("canvas-0").classList.remove("gone");
-      document.getElementById("box-0").classList.remove("revealed");
-      const b = document.getElementById("badge-0");
-      b.textContent = "Da grattare";
-      b.classList.remove("done");
-      document.getElementById("skip-0").classList.remove("hidden");
-      const hint = document.getElementById("scratch-hint");
-      hint.textContent = "Gratta la carta per continuare";
-      hint.style.color = "var(--muted)";
-      document.getElementById("btn-to-quiz").disabled = true;
-      setTopStatus("Fase 1 · Scarta il regalo", false);
-      show("view-scratch");
-      requestAnimationFrame(() => initScratch());
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      location.href = location.pathname;
     }
 
     function copyText(id, btn) {
       const txt = document.getElementById(id).textContent;
       navigator.clipboard.writeText(txt).then(() => {
-        const old = btn.textContent;
-        btn.textContent = "Copiato";
-        setTimeout(() => btn.textContent = old, 1600);
+        const prev = btn.textContent;
+        btn.textContent = "Copiato!";
+        setTimeout(() => btn.textContent = prev, 1600);
       });
     }
 
     function copyUrl() {
       const btn = document.getElementById("btn-copy-url");
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const old = btn.textContent;
+      navigator.clipboard.writeText(location.origin + location.pathname).then(() => {
+        const prev = btn.textContent;
         btn.textContent = "Link copiato!";
-        setTimeout(() => btn.textContent = old, 2000);
+        setTimeout(() => btn.textContent = prev, 1800);
       });
     }
 
-    (function init() {
-      let unlocked = false;
-      try { unlocked = localStorage.getItem("edo_natale_2026_v1") === "1"; } catch (e) {}
-      if (unlocked) {
-        setTopStatus("Accesso sbloccato", true);
-        show("view-unlocked");
+    (function boot() {
+      const params = new URLSearchParams(location.search);
+      if (params.get("reset") === "1") {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      }
+      let already = false;
+      try { already = localStorage.getItem(STORAGE_KEY) === "1"; } catch (e) {}
+      if (already) {
+        unlockFinal(false);
       } else {
-        show("view-scratch");
-        requestAnimationFrame(() => initScratch());
+        show("view-board");
       }
     })();
   </script>

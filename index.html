@@ -12,12 +12,10 @@
     :root {
       --night-1: #070b17;
       --night-2: #0f1830;
-      --card-bg: rgba(15, 24, 46, 0.84);
-      --card-solid: #111b35;
+      --card-bg: rgba(15, 24, 46, 0.86);
       --gold: #e7be68;
       --gold-bright: #fae09b;
       --gold-deep: #9c6e21;
-      --parchment: #fbf4e2;
       --ink: #f7f2e7;
       --muted: #a6b2cb;
       --border: rgba(231, 190, 104, 0.26);
@@ -30,14 +28,12 @@
       padding: 0;
       min-height: 100dvh;
       overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 50% 0%, #1b2c52 0%, #0d162c 48%, #070b17 100%);
+      background: radial-gradient(ellipse at 50% 0%, #1b2c52 0%, #0d162c 48%, #070b17 100%);
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Snow & celebration canvases */
     #snow, #confetti {
       position: fixed;
       inset: 0;
@@ -48,7 +44,6 @@
     #snow { z-index: 1; }
     #confetti { z-index: 60; }
 
-    /* Fullscreen Polar Express train sweep overlay */
     #train-overlay {
       position: fixed;
       inset: 0;
@@ -62,9 +57,7 @@
       opacity: 0;
       transition: opacity 0.28s ease;
     }
-    #train-overlay.active {
-      opacity: 1;
-    }
+    #train-overlay.active { opacity: 1; }
     .train-track {
       position: relative;
       width: 100%;
@@ -163,10 +156,7 @@
     }
 
     /* ---- PHASE 0: GOLDEN TICKET BOARDING ---- */
-    .board-stage {
-      text-align: center;
-      padding: 6px 0 4px;
-    }
+    .board-stage { text-align: center; padding: 6px 0 4px; }
     .board-kicker {
       display: inline-flex;
       align-items: center;
@@ -179,12 +169,7 @@
       color: var(--gold);
       margin-bottom: 14px;
     }
-    .train-mini {
-      width: 30px;
-      height: 13px;
-      color: var(--gold);
-      flex-shrink: 0;
-    }
+    .train-mini { width: 30px; height: 13px; color: var(--gold); flex-shrink: 0; }
 
     .golden-ticket {
       position: relative;
@@ -204,12 +189,10 @@
         inset 0 0 0 5.5px #B98A36;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease;
       text-align: left;
     }
-    .golden-ticket:active {
-      transform: scale(0.985);
-    }
+    .golden-ticket:active { transform: scale(0.985); }
     .golden-ticket::after {
       content: "";
       position: absolute;
@@ -223,7 +206,6 @@
       0%, 15% { transform: translateX(-65%); }
       55%, 100% { transform: translateX(65%); }
     }
-
     .gt-top {
       display: flex;
       align-items: center;
@@ -239,9 +221,7 @@
       text-transform: uppercase;
     }
     .gt-top .train-mini { color: #845916; }
-    .gt-body {
-      padding: 14px 0 12px;
-    }
+    .gt-body { padding: 14px 0 12px; }
     .gt-pill {
       display: inline-block;
       background: #14223e;
@@ -263,12 +243,7 @@
       color: #231608;
       margin: 0 0 6px;
     }
-    .gt-sub {
-      font-size: 13px;
-      line-height: 1.45;
-      color: #5a442a;
-      margin: 0;
-    }
+    .gt-sub { font-size: 13px; line-height: 1.45; color: #5a442a; margin: 0; }
     .gt-foot {
       display: flex;
       align-items: center;
@@ -282,8 +257,6 @@
       color: #7c5416;
       text-transform: uppercase;
     }
-
-    /* Conductor punch stamp animation */
     .punch-mark {
       position: absolute;
       top: 50%;
@@ -316,11 +289,143 @@
       0%   { opacity: 0; transform: translateY(-50%) scale(2.4) rotate(-25deg); }
       100% { opacity: 1; transform: translateY(-50%) scale(1) rotate(-10deg); }
     }
+    .board-hint { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
 
-    .board-hint {
-      font-size: 12.5px;
+    /* ---- PHASE 1: TRASH MINI-GAME (CONTROLLO CAPOTRENO) ---- */
+    .trash-arena {
+      position: relative;
+      height: 230px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(231, 190, 104, 0.14), transparent 55%),
+        linear-gradient(180deg, #0b1326 0%, #121f3d 76%, #1c2c4e 100%);
+      border: 1.5px solid rgba(231, 190, 104, 0.34);
+      overflow: hidden;
+      margin: 14px 0 14px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .station-ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(231,190,104,0.12));
+      border-top: 1px dashed rgba(231, 190, 104, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .trash-bag {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 10px 12px;
+      min-width: 96px;
+      border-radius: 14px;
+      background: rgba(15, 25, 48, 0.92);
+      border: 1.5px solid var(--gold);
+      color: #fffaf0;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 16px rgba(231, 190, 104, 0.2);
+      transition: transform 0.2s ease, opacity 0.3s ease;
+      will-change: transform;
+    }
+    .trash-bag:active { transform: scale(0.9); }
+    .trash-bag .bag-ico { font-size: 26px; line-height: 1; }
+    .trash-bag .bag-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+    .trash-bag .bag-sub {
+      font-size: 9.5px;
       color: var(--muted);
-      margin-top: 12px;
+      white-space: nowrap;
+    }
+    .trash-bag.b0 { top: 20px; left: 8%; animation: floatA 3.1s ease-in-out infinite; }
+    .trash-bag.b1 { top: 82px; left: 54%; animation: floatB 2.7s ease-in-out infinite; }
+    .trash-bag.b2 { top: 22px; left: 60%; animation: floatC 3.4s ease-in-out infinite; }
+    @keyframes floatA {
+      0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+      50% { transform: translate(22px, 14px) rotate(3deg); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translate(0px, 0px) rotate(2deg); }
+      50% { transform: translate(-26px, -12px) rotate(-3deg); }
+    }
+    @keyframes floatC {
+      0%, 100% { transform: translate(0px, 0px) rotate(-1deg); }
+      50% { transform: translate(-18px, 18px) rotate(3deg); }
+    }
+    .trash-bag.caught {
+      opacity: 0;
+      transform: scale(1.45) translateY(-20px) !important;
+      pointer-events: none;
+    }
+    .trash-msg {
+      min-height: 22px;
+      font-size: 13px;
+      color: var(--gold-bright);
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .pact-box {
+      background: rgba(231, 190, 104, 0.08);
+      border: 1.5px solid rgba(231, 190, 104, 0.42);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .pact-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pact-sub {
+      font-size: 13px;
+      color: #d6dfef;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+    .pact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      align-items: center;
+    }
+    .btn-dodge {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .dodge-msg {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--err);
+      margin-top: 8px;
     }
 
     /* Typography */
@@ -347,7 +452,7 @@
     }
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       line-height: 1.1;
       margin: 0 0 10px;
@@ -362,27 +467,22 @@
       color: #fffaf0;
     }
     .lead {
-      font-size: 14.5px;
-      line-height: 1.58;
+      font-size: 14px;
+      line-height: 1.56;
       color: #c8d2e6;
-      margin: 0 0 20px;
+      margin: 0 0 18px;
     }
     .lead strong { color: var(--gold-bright); }
 
     /* Buttons */
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn {
       appearance: none;
       border: none;
       border-radius: 12px;
       padding: 14px 20px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -399,35 +499,19 @@
       box-shadow: 0 8px 24px rgba(231, 190, 104, 0.28);
     }
     .btn-primary:hover { filter: brightness(1.06); }
-    .btn-primary:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.06);
       color: var(--ink);
       border: 1px solid var(--border);
     }
     .btn-full { width: 100%; }
-    @media (max-width: 520px) {
-      .btn-row .btn { width: 100%; }
-    }
+    @media (max-width: 520px) { .btn-row .btn { width: 100%; } }
 
-    /* ---- PHASE 1: SCRATCH CARDS ---- */
-    .scratch-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 620px) {
-      .scratch-grid.two { grid-template-columns: 1fr 1fr; }
-    }
-    .scratch-slot {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    /* ---- PHASE 2: SCRATCH CARDS ---- */
+    .scratch-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 620px) { .scratch-grid.two { grid-template-columns: 1fr 1fr; } }
+    .scratch-slot { display: flex; flex-direction: column; gap: 8px; }
     .scratch-head {
       display: flex;
       justify-content: space-between;
@@ -486,15 +570,8 @@
       justify-content: center;
       padding: 6px;
     }
-    .gift-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-    .gift-photo.contain {
-      object-fit: contain;
-    }
+    .gift-photo { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+    .gift-photo.contain { object-fit: contain; }
     .gift-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 21px;
@@ -502,12 +579,7 @@
       color: #fffaf0;
       margin-top: 2px;
     }
-    .gift-desc {
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--muted);
-      margin: 0;
-    }
+    .gift-desc { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 0; }
     .gift-eta {
       display: inline-block;
       margin-top: 2px;
@@ -529,10 +601,7 @@
       cursor: crosshair;
       transition: opacity 0.45s ease;
     }
-    .scratch-canvas.gone {
-      opacity: 0;
-      pointer-events: none;
-    }
+    .scratch-canvas.gone { opacity: 0; pointer-events: none; }
     .skip-link {
       align-self: flex-end;
       background: none;
@@ -544,18 +613,9 @@
       padding: 2px 4px;
     }
 
-    /* ---- PHASE 2: RAILWAY PROGRESS & QUIZ ---- */
-    .rail-progress {
-      position: relative;
-      margin: 4px 0 22px;
-      padding-top: 18px;
-    }
-    .rail-line {
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      position: relative;
-    }
+    /* ---- PHASE 3: RAILWAY PROGRESS & QUIZ ---- */
+    .rail-progress { position: relative; margin: 4px 0 22px; padding-top: 18px; }
+    .rail-line { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); position: relative; }
     .rail-fill {
       height: 100%;
       width: 0%;
@@ -585,12 +645,7 @@
     .rail-stops span.active { color: var(--gold-bright); font-weight: 700; }
     .rail-stops span.done { color: var(--ok); }
 
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .options { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .opt {
       appearance: none;
       width: 100%;
@@ -608,7 +663,6 @@
       gap: 12px;
       min-height: 54px;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
     .opt:active { transform: scale(0.99); }
     .opt-k {
@@ -624,10 +678,7 @@
       align-items: center;
       justify-content: center;
     }
-    .opt.right {
-      background: rgba(94, 234, 212, 0.12);
-      border-color: rgba(94, 234, 212, 0.6);
-    }
+    .opt.right { background: rgba(94, 234, 212, 0.12); border-color: rgba(94, 234, 212, 0.6); }
     .opt.right .opt-k { background: var(--ok); color: #09131d; }
     .opt.wrong {
       background: rgba(253, 164, 175, 0.1);
@@ -639,26 +690,47 @@
       25% { transform: translateX(-5px); }
       75% { transform: translateX(5px); }
     }
-    .feedback {
-      min-height: 22px;
-      margin-top: 12px;
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--muted);
-    }
+    .feedback { min-height: 22px; margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
     .feedback.ok { color: var(--ok); }
     .feedback.err { color: var(--err); }
 
-    /* ---- PHASE 3: UNLOCKED ---- */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin: 18px 0 22px;
+    /* ---- PHASE 4: UNLOCKED HERO & STACK ---- */
+    .hero-ai-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(231, 190, 104, 0.45);
+      margin: 0 0 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 24px rgba(231, 190, 104, 0.15);
+      background: #0b1326;
     }
-    @media (min-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
+    .hero-ai-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
     }
+    .hero-ai-caption {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(9, 14, 28, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(231, 190, 104, 0.38);
+      color: var(--gold-bright);
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 18px 0 22px; }
+    @media (min-width: 560px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
     .mini {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(231, 190, 104, 0.2);
@@ -678,12 +750,7 @@
       padding: 14px;
       margin-bottom: 10px;
     }
-    .step-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #fffaf0;
-      margin-bottom: 6px;
-    }
+    .step-title { font-size: 13.5px; font-weight: 700; color: #fffaf0; margin-bottom: 6px; }
     .code-row {
       display: flex;
       align-items: center;
@@ -722,19 +789,8 @@
       border-radius: 14px;
       padding: 12px 14px;
     }
-    summary {
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--gold-bright);
-    }
-    details ul {
-      margin: 10px 0 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
+    summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--gold-bright); }
+    details ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
     details li { margin-bottom: 6px; }
     details code {
       background: rgba(231, 190, 104, 0.12);
@@ -778,7 +834,6 @@
   <canvas id="snow" aria-hidden="true"></canvas>
   <canvas id="confetti" class="hidden" aria-hidden="true"></canvas>
 
-  <!-- POLAR EXPRESS SWEEP TRANSITION -->
   <div id="train-overlay" aria-hidden="true">
     <div class="train-track">
       <div class="train-runner"><svg viewBox="0 0 380 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -792,31 +847,25 @@
       <stop offset="100%" stop-color="#B6822A"/>
     </linearGradient>
   </defs>
-  <!-- Headlight beam -->
   <polygon points="332,38 380,18 380,66 332,48" fill="url(#beam)"/>
-  <!-- Steam puffs -->
   <circle cx="294" cy="14" r="9" fill="#FFF7DF" opacity="0.55"/>
   <circle cx="275" cy="11" r="11" fill="#FFF7DF" opacity="0.4"/>
   <circle cx="252" cy="9" r="13" fill="#FFF7DF" opacity="0.25"/>
   <circle cx="226" cy="10" r="10" fill="#FFF7DF" opacity="0.16"/>
-  <!-- Coach 2 -->
   <rect x="12" y="28" width="94" height="32" rx="4" fill="#1A2947" stroke="url(#goldBody)" stroke-width="2"/>
   <rect x="20" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
   <rect x="40" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
   <rect x="60" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
   <rect x="80" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
   <line x1="12" y1="53" x2="106" y2="53" stroke="#E7C16B" stroke-width="1.5"/>
-  <!-- Coach 1 -->
   <rect x="116" y="28" width="94" height="32" rx="4" fill="#1A2947" stroke="url(#goldBody)" stroke-width="2"/>
   <rect x="124" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
   <rect x="144" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
   <rect x="164" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
   <rect x="184" y="35" width="14" height="12" rx="2" fill="#FFE28A"/>
   <line x1="116" y1="53" x2="210" y2="53" stroke="#E7C16B" stroke-width="1.5"/>
-  <!-- Couplers -->
   <rect x="106" y="48" width="10" height="4" fill="#C9963B"/>
   <rect x="210" y="48" width="10" height="4" fill="#C9963B"/>
-  <!-- Locomotive -->
   <rect x="220" y="22" width="38" height="38" rx="3" fill="#15223B" stroke="url(#goldBody)" stroke-width="2"/>
   <rect x="228" y="29" width="18" height="13" rx="2" fill="#FFE28A"/>
   <rect x="216" y="18" width="46" height="5" rx="2" fill="url(#goldBody)"/>
@@ -826,7 +875,6 @@
   <path d="M272 32C272 26 286 26 286 32Z" fill="url(#goldBody)"/>
   <polygon points="324,60 342,60 324,44" fill="url(#goldBody)"/>
   <circle cx="328" cy="42" r="4" fill="#FFF3BD"/>
-  <!-- Wheels -->
   <circle cx="30" cy="63" r="6" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
   <circle cx="88" cy="63" r="6" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
   <circle cx="134" cy="63" r="6" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
@@ -837,7 +885,7 @@
   <circle cx="316" cy="64" r="5.5" fill="#0D1424" stroke="#E5BC63" stroke-width="2"/>
 </svg></div>
     </div>
-    <div class="train-caption">Tutti a bordo · Prima Classe</div>
+    <div class="train-caption">Tutti a bordo · Controllo Capotreno</div>
   </div>
 
   <div class="wrap">
@@ -889,7 +937,7 @@
           <div class="gt-body">
             <div class="gt-pill">Passeggero · Edo</div>
             <div class="gt-title">In arrivo dall'iperspazio. Ma si scarta oggi.</div>
-            <p class="gt-sub">Obliterare questo biglietto per salire in Prima Classe: gratta il tuo regalo e supera 3 fermate per sbloccare il kit AI locale per il tuo Mac Studio.</p>
+            <p class="gt-sub">Obliterare questo biglietto per salire in Prima Classe: supera il controllo del Capotreno, gratta il regalo e sblocca il kit AI per il tuo Mac Studio.</p>
           </div>
           <div class="gt-foot">
             <span>✦ Corsa speciale · Prima Classe ✦</span>
@@ -904,15 +952,65 @@
         <button id="btn-board" class="btn btn-primary btn-full" onclick="boardTrain()">
           ✦ Obliterare il Biglietto · Sali a bordo ✦
         </button>
-        <div class="board-hint">Tocca il biglietto per far partire il treno e scartare i regali.</div>
+        <div class="board-hint">Tocca il biglietto per far partire il treno.</div>
       </div>
     </section>
 
-    <!-- FASE 1: GRATTA I REGALI -->
+    <!-- FASE 1: MINI-GIOCO SPAZZATURA DEL CAPOTRENO -->
+    <section id="view-trash" class="card fade hidden">
+      <div class="pill">Alt! Controllo del Capotreno · Registro di Casa</div>
+      <h1>Prima dei regali, un piccolo test.</h1>
+      <p class="lead">
+        Il Capotreno ha controllato i registri di casa: risulta che <strong>la spazzatura la porta fuori sempre e solo Matteo</strong>. Dimostra di sapere come si fa: tocca i <strong>3 sacchi</strong> qui sotto per portarli fuori e sbloccare la Carrozza Prima Classe.
+      </p>
+
+      <div id="trash-arena" class="trash-arena">
+        <button id="bag-0" class="trash-bag b0" onclick="catchBag(0)">
+          <span class="bag-ico">🗑️</span>
+          <span class="bag-name">Umido</span>
+          <span class="bag-sub">Non esce da solo</span>
+        </button>
+        <button id="bag-1" class="trash-bag b1" onclick="catchBag(1)">
+          <span class="bag-ico">♻️</span>
+          <span class="bag-name">Plastica</span>
+          <span class="bag-sub">Piena da 3 giorni</span>
+        </button>
+        <button id="bag-2" class="trash-bag b2" onclick="catchBag(2)">
+          <span class="bag-ico">📦</span>
+          <span class="bag-name">Cartoni</span>
+          <span class="bag-sub">Pacchi ovunque</span>
+        </button>
+
+        <div class="station-ground">
+          <span>Binario Casa</span>
+          <span id="trash-counter">Sacchi portati fuori: 0 / 3</span>
+        </div>
+      </div>
+
+      <div id="trash-msg" class="trash-msg">Tocca i 3 sacchi che scappano per portarli fuori!</div>
+
+      <div id="pact-box" class="pact-box hidden fade">
+        <div class="pact-title">✦ Patto Ufficiale del Polar Express ✦</div>
+        <p class="pact-sub">
+          Ottimo lavoro, Edo! Un'ultima formalità per aprire la porta della Carrozza Regali:
+        </p>
+        <div class="pact-actions">
+          <button class="btn btn-primary btn-full" onclick="signPact()">
+            ✦ Prometto di portare fuori la spazzatura nel 2027 ✦
+          </button>
+          <button id="btn-dodge" class="btn-dodge" onclick="dodgePact()">
+            No, la porta fuori Matteo come sempre
+          </button>
+        </div>
+        <div id="dodge-msg" class="dodge-msg"></div>
+      </div>
+    </section>
+
+    <!-- FASE 2: GRATTA I REGALI -->
     <section id="view-scratch" class="card fade hidden">
-      <div class="pill">Carrozza Prima Classe · Scarta ora</div>
-      <h1>Benvenuto a bordo, Edo.</h1>
-      <p class="lead">Il pacco fisico sta viaggiando nell'iperspazio, ma puoi scartarlo subito qui. <strong>Gratta la carta dorata col dito</strong>, poi sblocca il secondo regalo pensato per il tuo Mac Studio e il tuo 2027 in NAM Studio.</p>
+      <div class="pill">Carrozza Prima Classe · Patto registrato</div>
+      <h1>Patto registrato! Benvenuto in Prima Classe, Edo.</h1>
+      <p class="lead">Ora che hai dimostrato di saper portare fuori i sacchi, puoi scartare subito il tuo regalo. <strong>Gratta la carta dorata col dito</strong>, poi sblocca il kit AI per il tuo Mac Studio.</p>
 
       <div class="scratch-grid one">
         <div class="scratch-slot">
@@ -941,7 +1039,7 @@
       </div>
     </section>
 
-    <!-- FASE 2: QUIZ DEL CAPOTRENO -->
+    <!-- FASE 3: QUIZ DEL CAPOTRENO -->
     <section id="view-quiz" class="card fade hidden">
       <div class="rail-progress">
         <div id="rail-loco" class="rail-loco"><svg class="train-mini" viewBox="0 0 64 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -967,7 +1065,7 @@
           <span id="stop-2">Fermata 3</span>
         </div>
       </div>
-      <div id="q-tag" class="pill">Chiave 01 / 03</div>
+      <div id="q-tag" class="pill">Fermata 01 / 03</div>
       <h2 id="q-title"></h2>
       <div id="q-options" class="options"></div>
       <div id="q-feedback" class="feedback"></div>
@@ -976,9 +1074,15 @@
       </div>
     </section>
 
-    <!-- FASE 3: STUDIO AI LOCALE SBLOCCATO -->
+    <!-- FASE 4: STUDIO AI LOCALE SBLOCCATO -->
     <section id="view-unlocked" class="card fade hidden">
       <div class="pill ok">Destinazione raggiunta · Salva questa pagina</div>
+
+      <div class="hero-ai-wrap">
+        <img class="hero-ai-img" src="img/studio-ai-mac.webp" alt="Studio AI Locale per Mac Studio" />
+        <span class="hero-ai-caption">✦ Studio AI Locale · Mac Studio NAM ✦</span>
+      </div>
+
       <h1>Benvenuto al comando dell'AI di NAM, Edo.</h1>
       <p class="lead">Visto che prenderai in mano tutta la parte AI di <strong>NAM Studio</strong> (e hai appena preso il Mac Studio), ecco il tuo kit completo: LLM testuale privato (Qwen 3.5), immagini, voiceover in italiano, B-roll, video con audio e musica 100% in locale.</p>
 
@@ -1060,7 +1164,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "edo_polar_unlocked_v2";
+    const STORAGE_KEY = "edo_polar_unlocked_v3";
     const CARD_COUNT = 1;
     const REVEALED = Array(CARD_COUNT).fill(false);
     const QUESTIONS = [{"tag": "Fermata 01 / 03 · La Forza", "title": "Può fare la rotta di Kessel in meno di dodici parsec, sta per atterrare sulla tua scrivania e non consuma carburante. Cosa serve preparare prima che arrivi?", "options": [{"k": "A", "t": "Un manuale tradotto in Huttese", "ok": false, "msg": "Nessun traduttore richiesto, parla già la lingua della scrivania. Riprova."}, {"k": "B", "t": "Lo spazio libero in prima fila sulla scrivania", "ok": true, "msg": "Esatto. Fai spazio: il lato oscuro del disordine non è ammesso."}, {"k": "C", "t": "Un pacco di batterie stilo", "ok": false, "msg": "Niente batterie, va avanti a pura forza estetica. Riprova."}]}, {"tag": "Fermata 02 / 03 · Lo Stack AI", "title": "LLM privato, immagini, voiceover in italiano, B-roll, video con audio e musica. Quanti abbonamenti mensili ti servono per farli girare sul tuo Mac Studio?", "options": [{"k": "A", "t": "Zero: girano tutti open-source in locale", "ok": true, "msg": "Centrato. Zero crediti bruciati per LLM privati, voiceover e B-roll."}, {"k": "B", "t": "Almeno sei abbonamenti diversi", "ok": false, "msg": "Quello era il vecchio mondo. Ora abbiamo lo stack locale. Riprova."}, {"k": "C", "t": "Dipende dai crediti rimasti a fine mese", "ok": false, "msg": "In locale i crediti non finiscono mai. Riprova."}]}, {"tag": "Fermata 03 / 03 · La Missione 2027", "title": "Nel 2027 tutta la parte AI di NAM Studio passa dalle tue mani. Qual è la regola d'oro prima di generare qualsiasi creatività AI?", "options": [{"k": "A", "t": "Premere genera e pubblicare subito", "ok": false, "msg": "Così finisce nel lato oscuro del CPA alto. Riprova."}, {"k": "B", "t": "Partire sempre da angle e hook, poi usare l'AI come turbo creativo", "ok": true, "msg": "Accesso confermato, Maestro Jedi dell'AI."}, {"k": "C", "t": "Mettere più effetti speciali possibili", "ok": false, "msg": "L'effetto speciale non converte senza un buon gancio. Riprova."}]}];
@@ -1068,26 +1172,24 @@
     let locked = false;
     let boarding = false;
     let scratchReady = false;
+    let caughtBags = [false, false, false];
+    let dodgeCount = 0;
 
-    /* ---- SNOWFALL BACKGROUND ---- */
     (function initSnow() {
       const canvas = document.getElementById("snow");
       const ctx = canvas.getContext("2d");
       let w = 0, h = 0;
       const flakes = [];
       const count = window.innerWidth < 600 ? 38 : 58;
-
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
       }
       resize();
       window.addEventListener("resize", resize);
-
       for (let i = 0; i < count; i++) {
         flakes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
+          x: Math.random() * w, y: Math.random() * h,
           r: Math.random() * 2.2 + 0.8,
           vy: Math.random() * 0.55 + 0.25,
           vx: (Math.random() - 0.5) * 0.35,
@@ -1095,7 +1197,6 @@
           phase: Math.random() * Math.PI * 2
         });
       }
-
       function tick() {
         ctx.clearRect(0, 0, w, h);
         for (const f of flakes) {
@@ -1114,7 +1215,6 @@
       tick();
     })();
 
-    /* ---- GOLD SPARKLES / CONFETTI ---- */
     function launchSparkles(intensity) {
       const canvas = document.getElementById("confetti");
       canvas.classList.remove("hidden");
@@ -1165,7 +1265,7 @@
     }
 
     function show(id) {
-      ["view-board", "view-scratch", "view-quiz", "view-unlocked"].forEach(v => {
+      ["view-board", "view-trash", "view-scratch", "view-quiz", "view-unlocked"].forEach(v => {
         document.getElementById(v).classList.toggle("hidden", v !== id);
       });
     }
@@ -1175,7 +1275,7 @@
       document.getElementById("status-dot").classList.toggle("unlocked", !!isUnlocked);
     }
 
-    /* ---- PHASE 0 -> PHASE 1: BOARDING ANIMATION ---- */
+    /* ---- PHASE 0 -> PHASE 1 (TRASH MINI-GAME) ---- */
     function boardTrain() {
       if (boarding) return;
       boarding = true;
@@ -1188,14 +1288,8 @@
         const ov = document.getElementById("train-overlay");
         ov.classList.add("active");
         setTimeout(() => {
-          show("view-scratch");
-          setTopStatus("Carrozza 1 · Scarta il regalo", false);
-          requestAnimationFrame(() => {
-            if (!scratchReady) {
-              setupAllScratches();
-              scratchReady = true;
-            }
-          });
+          show("view-trash");
+          setTopStatus("Controllo Capotreno · Spazzatura", false);
           window.scrollTo({ top: 0, behavior: "instant" });
         }, 650);
         setTimeout(() => {
@@ -1205,7 +1299,61 @@
       }, 420);
     }
 
-    /* ---- SCRATCH ENGINE ---- */
+    /* ---- PHASE 1: TRASH MINI-GAME ---- */
+    const BAG_QUIPS = [
+      "1 / 3 fuori! Matteo si sta quasi commuovendo.",
+      "2 / 3 fuori! Incredibile, sembra un miracolo.",
+      "3 / 3 fuori! Record storico assoluto in casa."
+    ];
+
+    function catchBag(i) {
+      if (caughtBags[i]) return;
+      caughtBags[i] = true;
+      if (navigator.vibrate) navigator.vibrate(22);
+      document.getElementById("bag-" + i).classList.add("caught");
+      launchSparkles("mini");
+
+      const done = caughtBags.filter(Boolean).length;
+      document.getElementById("trash-counter").textContent = "Sacchi portati fuori: " + done + " / 3";
+      document.getElementById("trash-msg").textContent = BAG_QUIPS[done - 1];
+
+      if (done === 3) {
+        setTimeout(() => {
+          document.getElementById("pact-box").classList.remove("hidden");
+        }, 300);
+      }
+    }
+
+    const DODGE_QUIPS = [
+      "Risposta bloccata dal Capotreno. Il treno resta fermo finché non prometti!",
+      "Bel tentativo. Ma i registri di casa parlano chiaro: tocca il tasto dorato!",
+      "Matteo sta guardando i log in tempo reale. Prometti e sblocca i regali!"
+    ];
+
+    function dodgePact() {
+      const btn = document.getElementById("btn-dodge");
+      const shift = (dodgeCount % 2 === 0 ? 1 : -1) * 34;
+      btn.style.transform = "translateX(" + shift + "px)";
+      document.getElementById("dodge-msg").textContent = DODGE_QUIPS[dodgeCount % DODGE_QUIPS.length];
+      dodgeCount++;
+      if (navigator.vibrate) navigator.vibrate(15);
+    }
+
+    function signPact() {
+      if (navigator.vibrate) navigator.vibrate([20, 30, 25]);
+      launchSparkles("mini");
+      show("view-scratch");
+      setTopStatus("Carrozza 1 · Scarta il regalo", false);
+      requestAnimationFrame(() => {
+        if (!scratchReady) {
+          setupAllScratches();
+          scratchReady = true;
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ---- PHASE 2: SCRATCH ENGINE ---- */
     function setupAllScratches() {
       initScratch(0, "\u2726 GRATTA COL DITO \u2726", "Pacco #01 \u00b7 La Galassia");
     }
@@ -1256,9 +1404,7 @@
       ctx.font = "500 12.5px 'Plus Jakarta Sans', -apple-system, sans-serif";
       ctx.fillText(labelSub, w / 2, h / 2 + 16);
 
-      let drawing = false;
-      let last = null;
-      let strokes = 0;
+      let drawing = false, last = null, strokes = 0;
 
       function getPos(e) {
         const r = canvas.getBoundingClientRect();
@@ -1288,8 +1434,7 @@
         if (REVEALED[cardIndex]) return;
         const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
         let cleared = 0, total = 0;
-        const step = 32;
-        for (let i = 3; i < data.length; i += 4 * step) {
+        for (let i = 3; i < data.length; i += 4 * 32) {
           total++;
           if (data[i] < 128) cleared++;
         }
@@ -1299,8 +1444,7 @@
       canvas.onpointerdown = (e) => {
         if (REVEALED[cardIndex]) return;
         canvas.setPointerCapture(e.pointerId);
-        drawing = true;
-        last = null;
+        drawing = true; last = null;
         scratchTo(getPos(e));
       };
       canvas.onpointermove = (e) => {
@@ -1335,7 +1479,7 @@
       }
     }
 
-    /* ---- QUIZ ---- */
+    /* ---- PHASE 3: QUIZ ---- */
     function startQuiz() {
       idx = 0;
       setTopStatus("Carrozza 2 · 3 Fermate", false);
@@ -1444,11 +1588,8 @@
       }
       let already = false;
       try { already = localStorage.getItem(STORAGE_KEY) === "1"; } catch (e) {}
-      if (already) {
-        unlockFinal(false);
-      } else {
-        show("view-board");
-      }
+      if (already) unlockFinal(false);
+      else show("view-board");
     })();
   </script>
 </body>

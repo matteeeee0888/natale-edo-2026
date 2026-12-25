@@ -291,27 +291,110 @@
     }
     .board-hint { font-size: 12.5px; color: var(--muted); margin-top: 12px; }
 
-    /* ---- PHASE 1: TRASH MINI-GAME (CONTROLLO CAPOTRENO) ---- */
-    .trash-arena {
+    /* ---- PHASE 1: GARAGE MINI-GAME (MERCEDES CLASSE A) ---- */
+    .garage-arena {
       position: relative;
-      height: 230px;
+      height: 210px;
       border-radius: 16px;
       background:
         radial-gradient(circle at 50% 0%, rgba(231, 190, 104, 0.14), transparent 55%),
-        linear-gradient(180deg, #0b1326 0%, #121f3d 76%, #1c2c4e 100%);
+        linear-gradient(180deg, #0b1326 0%, #121f3d 62%, #1a2234 62%, #131926 100%);
       border: 1.5px solid rgba(231, 190, 104, 0.34);
       overflow: hidden;
-      margin: 14px 0 14px;
+      margin: 14px 0 12px;
       user-select: none;
       -webkit-user-select: none;
+    }
+    .garage-door {
+      position: absolute;
+      left: 10px;
+      top: 22px;
+      width: 96px;
+      height: 98px;
+      border-radius: 8px 8px 0 0;
+      background: repeating-linear-gradient(180deg, #24304a 0px, #24304a 11px, #1a2338 11px, #1a2338 14px);
+      border: 2px solid #485878;
+      border-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 8px;
+    }
+    .garage-sign {
+      background: #991b1b;
+      color: #fff;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      transition: background 0.3s ease;
+    }
+    .garage-sign.free {
+      background: #0f766e;
+    }
+    .park-zone {
+      position: absolute;
+      right: 10px;
+      bottom: 42px;
+      width: 118px;
+      height: 54px;
+      border: 1.5px dashed rgba(231, 190, 104, 0.55);
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 4px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(250, 224, 155, 0.78);
+      text-transform: uppercase;
+    }
+    .car-wrap {
+      position: absolute;
+      bottom: 48px;
+      left: 14px;
+      width: 122px;
+      cursor: pointer;
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      z-index: 3;
+      will-change: left;
+    }
+    .car-wrap:active { transform: scale(0.96); }
+    .car-wrap.step-1 { left: 26%; }
+    .car-wrap.step-2 { left: 46%; }
+    .car-wrap.step-3 { left: calc(100% - 130px); }
+    .car-badge {
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(9, 14, 28, 0.85);
+      border: 1px solid rgba(231, 190, 104, 0.4);
+      border-radius: 999px;
+      padding: 2px 7px;
+      margin-bottom: 3px;
+      display: inline-block;
+    }
+    .car-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.65));
     }
     .station-ground {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 44px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(231,190,104,0.12));
+      height: 36px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(231,190,104,0.12));
       border-top: 1px dashed rgba(231, 190, 104, 0.35);
       display: flex;
       align-items: center;
@@ -322,57 +405,6 @@
       letter-spacing: 0.14em;
       color: var(--gold-bright);
       text-transform: uppercase;
-    }
-    .trash-bag {
-      position: absolute;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 10px 12px;
-      min-width: 96px;
-      border-radius: 14px;
-      background: rgba(15, 25, 48, 0.92);
-      border: 1.5px solid var(--gold);
-      color: #fffaf0;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 16px rgba(231, 190, 104, 0.2);
-      transition: transform 0.2s ease, opacity 0.3s ease;
-      will-change: transform;
-    }
-    .trash-bag:active { transform: scale(0.9); }
-    .trash-bag .bag-ico { font-size: 26px; line-height: 1; }
-    .trash-bag .bag-name {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      white-space: nowrap;
-    }
-    .trash-bag .bag-sub {
-      font-size: 9.5px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .trash-bag.b0 { top: 20px; left: 8%; animation: floatA 3.1s ease-in-out infinite; }
-    .trash-bag.b1 { top: 82px; left: 54%; animation: floatB 2.7s ease-in-out infinite; }
-    .trash-bag.b2 { top: 22px; left: 60%; animation: floatC 3.4s ease-in-out infinite; }
-    @keyframes floatA {
-      0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
-      50% { transform: translate(22px, 14px) rotate(3deg); }
-    }
-    @keyframes floatB {
-      0%, 100% { transform: translate(0px, 0px) rotate(2deg); }
-      50% { transform: translate(-26px, -12px) rotate(-3deg); }
-    }
-    @keyframes floatC {
-      0%, 100% { transform: translate(0px, 0px) rotate(-1deg); }
-      50% { transform: translate(-18px, 18px) rotate(3deg); }
-    }
-    .trash-bag.caught {
-      opacity: 0;
-      transform: scale(1.45) translateY(-20px) !important;
-      pointer-events: none;
     }
     .trash-msg {
       min-height: 22px;
@@ -956,50 +988,67 @@
       </div>
     </section>
 
-    <!-- FASE 1: MINI-GIOCO SPAZZATURA DEL CAPOTRENO -->
-    <section id="view-trash" class="card fade hidden">
-      <div class="pill">Alt! Controllo del Capotreno · Registro di Casa</div>
-      <h1>Prima dei regali, un piccolo test.</h1>
+    <!-- FASE 1: MINI-GIOCO GARAGE MERCEDES CLASSE A -->
+    <section id="view-garage" class="card fade hidden">
+      <div class="pill">Alt! Controllo del Capotreno · Emergenza Garage</div>
+      <h1>Prima dei regali, sposta la Classe A.</h1>
       <p class="lead">
-        Il Capotreno ha controllato i registri di casa: risulta che <strong>la spazzatura la porta fuori sempre e solo Matteo</strong>. Dimostra di sapere come si fa: tocca i <strong>3 sacchi</strong> qui sotto per portarli fuori e sbloccare la Carrozza Prima Classe.
+        Il Capotreno ha ricevuto una segnalazione dal condominio: <strong>la tua Mercedes Classe A è di nuovo parcheggiata davanti al garage</strong> e non riesce a uscire nessuno. Tocca la macchina (o il tasto qui sotto) <strong>3 volte</strong> per spostarla nel posto giusto e sbloccare i regali.
       </p>
 
-      <div id="trash-arena" class="trash-arena">
-        <button id="bag-0" class="trash-bag b0" onclick="catchBag(0)">
-          <span class="bag-ico">🗑️</span>
-          <span class="bag-name">Umido</span>
-          <span class="bag-sub">Non esce da solo</span>
-        </button>
-        <button id="bag-1" class="trash-bag b1" onclick="catchBag(1)">
-          <span class="bag-ico">♻️</span>
-          <span class="bag-name">Plastica</span>
-          <span class="bag-sub">Piena da 3 giorni</span>
-        </button>
-        <button id="bag-2" class="trash-bag b2" onclick="catchBag(2)">
-          <span class="bag-ico">📦</span>
-          <span class="bag-name">Cartoni</span>
-          <span class="bag-sub">Pacchi ovunque</span>
-        </button>
+      <div class="garage-arena">
+        <div class="garage-door">
+          <span id="garage-sign" class="garage-sign">BLOCCATO</span>
+        </div>
+
+        <div class="park-zone">P · Posto giusto</div>
+
+        <div id="car-wrap" class="car-wrap" onclick="moveCar()" role="button" tabindex="0" aria-label="Sposta la Mercedes Classe A">
+          <div style="text-align:center;"><span class="car-badge">Classe A · Edo</span></div>
+          <svg class="car-svg" viewBox="0 0 160 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Compact sporty hatchback silhouette (Mercedes A-Class style) -->
+  <path d="M16 42 L20 26 C24 19 36 14 54 13 L94 13 C112 13 125 22 135 28 L149 32 C154 34 156 38 155 43 L152 49 L14 49 L12 44 C12 43 14 42 16 42 Z" fill="#CBD5E1" stroke="#475569" stroke-width="1.8"/>
+  <!-- Side windows -->
+  <path d="M36 27 L42 18 C47 16 62 16 74 16 L74 27 Z" fill="#0F172A"/>
+  <path d="M78 16 L94 16 C106 16 116 21 124 27 L78 27 Z" fill="#0F172A"/>
+  <!-- Sporty side crease -->
+  <path d="M26 36 L138 35" stroke="#64748B" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Taillight (left) + Headlight LED (right) -->
+  <rect x="14" y="31" width="9" height="5" rx="2" fill="#EF4444"/>
+  <path d="M138 31 L151 33 L149 38 L137 36 Z" fill="#FEF08A"/>
+  <!-- Subtle grille & star badge hint -->
+  <rect x="150" y="38" width="5" height="6" rx="1" fill="#1E293B"/>
+  <!-- Wheels -->
+  <circle cx="40" cy="49" r="11" fill="#0F172A" stroke="#94A3B8" stroke-width="2.5"/>
+  <circle cx="40" cy="49" r="4.5" fill="#CBD5E1"/>
+  <circle cx="122" cy="49" r="11" fill="#0F172A" stroke="#94A3B8" stroke-width="2.5"/>
+  <circle cx="122" cy="49" r="4.5" fill="#CBD5E1"/>
+</svg>
+        </div>
 
         <div class="station-ground">
-          <span>Binario Casa</span>
-          <span id="trash-counter">Sacchi portati fuori: 0 / 3</span>
+          <span>Cortile Casa</span>
+          <span id="garage-counter">Manovre: 0 / 3</span>
         </div>
       </div>
 
-      <div id="trash-msg" class="trash-msg">Tocca i 3 sacchi che scappano per portarli fuori!</div>
+      <div id="garage-msg" class="trash-msg">Tocca la Classe A per spostarla dal garage!</div>
+
+      <button id="btn-move-car" class="btn btn-primary btn-full" onclick="moveCar()">
+        Sposta la Classe A (1 / 3) →
+      </button>
 
       <div id="pact-box" class="pact-box hidden fade">
         <div class="pact-title">✦ Patto Ufficiale del Polar Express ✦</div>
         <p class="pact-sub">
-          Ottimo lavoro, Edo! Un'ultima formalità per aprire la porta della Carrozza Regali:
+          Garage finalmente libero, Edo! Un'ultima formalità per aprire la porta della Carrozza Regali:
         </p>
         <div class="pact-actions">
           <button class="btn btn-primary btn-full" onclick="signPact()">
-            ✦ Prometto di portare fuori la spazzatura nel 2027 ✦
+            ✦ Prometto di non lasciare la Classe A davanti al garage ✦
           </button>
           <button id="btn-dodge" class="btn-dodge" onclick="dodgePact()">
-            No, la porta fuori Matteo come sempre
+            Ma ero fermo solo 5 minuti!
           </button>
         </div>
         <div id="dodge-msg" class="dodge-msg"></div>
@@ -1010,7 +1059,7 @@
     <section id="view-scratch" class="card fade hidden">
       <div class="pill">Carrozza Prima Classe · Patto registrato</div>
       <h1>Patto registrato! Benvenuto in Prima Classe, Edo.</h1>
-      <p class="lead">Ora che hai dimostrato di saper portare fuori i sacchi, puoi scartare subito il tuo regalo. <strong>Gratta la carta dorata col dito</strong>, poi sblocca il kit AI per il tuo Mac Studio.</p>
+      <p class="lead">Ora che hai finalmente liberato il garage, puoi scartare subito il tuo regalo. <strong>Gratta la carta dorata col dito</strong>, poi sblocca il kit AI per il tuo Mac Studio.</p>
 
       <div class="scratch-grid one">
         <div class="scratch-slot">
@@ -1164,7 +1213,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "edo_polar_unlocked_v3";
+    const STORAGE_KEY = "edo_polar_unlocked_v4";
     const CARD_COUNT = 1;
     const REVEALED = Array(CARD_COUNT).fill(false);
     const QUESTIONS = [{"tag": "Fermata 01 / 03 · La Forza", "title": "Può fare la rotta di Kessel in meno di dodici parsec, sta per atterrare sulla tua scrivania e non consuma carburante. Cosa serve preparare prima che arrivi?", "options": [{"k": "A", "t": "Un manuale tradotto in Huttese", "ok": false, "msg": "Nessun traduttore richiesto, parla già la lingua della scrivania. Riprova."}, {"k": "B", "t": "Lo spazio libero in prima fila sulla scrivania", "ok": true, "msg": "Esatto. Fai spazio: il lato oscuro del disordine non è ammesso."}, {"k": "C", "t": "Un pacco di batterie stilo", "ok": false, "msg": "Niente batterie, va avanti a pura forza estetica. Riprova."}]}, {"tag": "Fermata 02 / 03 · Lo Stack AI", "title": "LLM privato, immagini, voiceover in italiano, B-roll, video con audio e musica. Quanti abbonamenti mensili ti servono per farli girare sul tuo Mac Studio?", "options": [{"k": "A", "t": "Zero: girano tutti open-source in locale", "ok": true, "msg": "Centrato. Zero crediti bruciati per LLM privati, voiceover e B-roll."}, {"k": "B", "t": "Almeno sei abbonamenti diversi", "ok": false, "msg": "Quello era il vecchio mondo. Ora abbiamo lo stack locale. Riprova."}, {"k": "C", "t": "Dipende dai crediti rimasti a fine mese", "ok": false, "msg": "In locale i crediti non finiscono mai. Riprova."}]}, {"tag": "Fermata 03 / 03 · La Missione 2027", "title": "Nel 2027 tutta la parte AI di NAM Studio passa dalle tue mani. Qual è la regola d'oro prima di generare qualsiasi creatività AI?", "options": [{"k": "A", "t": "Premere genera e pubblicare subito", "ok": false, "msg": "Così finisce nel lato oscuro del CPA alto. Riprova."}, {"k": "B", "t": "Partire sempre da angle e hook, poi usare l'AI come turbo creativo", "ok": true, "msg": "Accesso confermato, Maestro Jedi dell'AI."}, {"k": "C", "t": "Mettere più effetti speciali possibili", "ok": false, "msg": "L'effetto speciale non converte senza un buon gancio. Riprova."}]}];
@@ -1172,7 +1221,7 @@
     let locked = false;
     let boarding = false;
     let scratchReady = false;
-    let caughtBags = [false, false, false];
+    let carSteps = 0;
     let dodgeCount = 0;
 
     (function initSnow() {
@@ -1265,7 +1314,7 @@
     }
 
     function show(id) {
-      ["view-board", "view-trash", "view-scratch", "view-quiz", "view-unlocked"].forEach(v => {
+      ["view-board", "view-garage", "view-scratch", "view-quiz", "view-unlocked"].forEach(v => {
         document.getElementById(v).classList.toggle("hidden", v !== id);
       });
     }
@@ -1288,8 +1337,8 @@
         const ov = document.getElementById("train-overlay");
         ov.classList.add("active");
         setTimeout(() => {
-          show("view-trash");
-          setTopStatus("Controllo Capotreno · Spazzatura", false);
+          show("view-garage");
+          setTopStatus("Controllo Capotreno · Garage", false);
           window.scrollTo({ top: 0, behavior: "instant" });
         }, 650);
         setTimeout(() => {
@@ -1299,35 +1348,41 @@
       }, 420);
     }
 
-    /* ---- PHASE 1: TRASH MINI-GAME ---- */
-    const BAG_QUIPS = [
-      "1 / 3 fuori! Matteo si sta quasi commuovendo.",
-      "2 / 3 fuori! Incredibile, sembra un miracolo.",
-      "3 / 3 fuori! Record storico assoluto in casa."
+    /* ---- PHASE 1: GARAGE MINI-GAME ---- */
+    const CAR_QUIPS = [
+      "1 / 3 · Dai, un altro metro che il garage è ancora bloccato!",
+      "2 / 3 · Quasi! Ancora un colpetto e si riesce a uscire.",
+      "3 / 3 · Parcheggio perfetto! Record storico del condominio."
     ];
 
-    function catchBag(i) {
-      if (caughtBags[i]) return;
-      caughtBags[i] = true;
-      if (navigator.vibrate) navigator.vibrate(22);
-      document.getElementById("bag-" + i).classList.add("caught");
+    function moveCar() {
+      if (carSteps >= 3) return;
+      carSteps++;
+      if (navigator.vibrate) navigator.vibrate(25);
+      const car = document.getElementById("car-wrap");
+      car.classList.add("step-" + carSteps);
+      document.getElementById("garage-counter").textContent = "Manovre: " + carSteps + " / 3";
+      document.getElementById("garage-msg").textContent = CAR_QUIPS[carSteps - 1];
       launchSparkles("mini");
 
-      const done = caughtBags.filter(Boolean).length;
-      document.getElementById("trash-counter").textContent = "Sacchi portati fuori: " + done + " / 3";
-      document.getElementById("trash-msg").textContent = BAG_QUIPS[done - 1];
-
-      if (done === 3) {
+      const btn = document.getElementById("btn-move-car");
+      if (carSteps < 3) {
+        btn.textContent = "Sposta ancora la Classe A (" + (carSteps + 1) + " / 3) →";
+      } else {
+        btn.classList.add("hidden");
+        const sign = document.getElementById("garage-sign");
+        sign.textContent = "LIBERO ✓";
+        sign.classList.add("free");
         setTimeout(() => {
           document.getElementById("pact-box").classList.remove("hidden");
-        }, 300);
+        }, 350);
       }
     }
 
     const DODGE_QUIPS = [
-      "Risposta bloccata dal Capotreno. Il treno resta fermo finché non prometti!",
-      "Bel tentativo. Ma i registri di casa parlano chiaro: tocca il tasto dorato!",
-      "Matteo sta guardando i log in tempo reale. Prometti e sblocca i regali!"
+      "«Solo 5 minuti» è la frase più detta nel condominio. Il treno resta fermo finché non prometti!",
+      "Il Capotreno ha le foto del garage bloccato. Tocca il tasto dorato!",
+      "Dai Edo, prometti di spostare la Classe A e sblocca i regali!"
     ];
 
     function dodgePact() {

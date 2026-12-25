@@ -428,7 +428,7 @@
       <div class="pill ok">Manuale sbloccato · Salva questa pagina</div>
       <h1>Benvenuto al comando dell'AI di NAM, Edo.</h1>
       <p class="lead">
-        Visto che prenderai in mano tutta la parte AI di <strong>NAM Studio</strong>, ecco il tuo kit di partenza: lo stack open-source completo per generare immagini, voiceover in italiano, B-roll, video con audio e musica in locale, senza bruciare crediti.
+        Visto che prenderai in mano tutta la parte AI di <strong>NAM Studio</strong> (e hai appena preso il Mac Studio), ecco il tuo kit completo: LLM testuale privato (Qwen 3.5), immagini, voiceover in italiano, B-roll, video con audio e musica 100% in locale.
       </p>
 
       <div class="btn-row">
@@ -437,6 +437,10 @@
       </div>
 
       <div class="grid-2">
+        <div class="mini" style="grid-column: 1 / -1;">
+          <b>LLM testuale privato: Qwen 3.5 (122B-A10B / 27B via Ollama)</b>
+          <span>Lo script rileva la RAM del tuo Mac Studio e scarica il modello top (122B su 96-128 GB, 27B su 64 GB) sull'SSD: copy, script ads e chat 100% offline. Compatibile anche con LM Studio.</span>
+        </div>
         <div class="mini">
           <b>Voce e voiceover IT (zero ElevenLabs)</b>
           <span>VoxCPM2, Qwen3-TTS 1.7B e Chatterbox V3: cloni una voce pulita in 10 secondi con licenza commerciale libera.</span>
@@ -473,6 +477,10 @@
 
       <div class="step-box">
         <div class="step-title">3. Comandi pronti da Terminale</div>
+        <div class="code-row">
+          <code id="cmd-chat">chat</code>
+          <button class="copy-btn" onclick="copyText('cmd-chat', this)">Copia</button>
+        </div>
         <div class="code-row">
           <code id="cmd-video">studio-video</code>
           <button class="copy-btn" onclick="copyText('cmd-video', this)">Copia</button>
